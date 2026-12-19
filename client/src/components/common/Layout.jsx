@@ -1,64 +1,81 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import useTranslation from "../../hooks/useTranslation";
 
 const Layout = () => {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
-    const { t } = useTranslation("common");
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { t: tCommon } = useTranslation("common");
+    const { t: tHome } = useTranslation("home");
 
     const handleLogout = () => {
         logout();
         navigate("/login");
     };
 
-    const initials = (user?.name || t("userInitialFallback"))
+    const initials = (user?.name || tCommon("userInitialFallback"))
         .split(" ")
-        .map((w) => w[0])
+        .map((word) => word[0])
         .slice(0, 2)
         .join("")
         .toUpperCase();
 
+    const domains = [
+        { to: "/patients", label: tHome("searchPatients"), icon: "bi-people" },
+        { to: "/doctors", label: tHome("doctors"), icon: "bi-heart-pulse" },
+        { to: "/wards", label: tHome("wardsAndBeds"), icon: "bi-hospital" },
+        { to: "/pharmacy", label: tHome("pharmacy"), icon: "bi-capsule" },
+    ];
+
+    const closeSidebar = () => setSidebarOpen(false);
+
     return (
-        <div>
-            <nav className="navbar navbar-expand-md app-navbar shadow-sm sticky-top">
-                <div className="container">
-                    {/* Brand (click kela ki Home la jato) */}
-                    <Link className="navbar-brand d-flex align-items-center" to="/">
-                        <span className="brand-icon me-2">
-                            <i className="bi bi-heart-pulse-fill"></i>
-                        </span>
-                        <span className="fw-bold">MediCare HMS</span>
-                    </Link>
+        <div className="app-layout">
+            <header className="app-header">
+                <div className="app-header-inner">
+                    <div className="app-header-brand-group">
+                        <button
+                            className="app-menu-toggle"
+                            type="button"
+                            aria-label={tCommon("toggleNavigation")}
+                            aria-expanded={sidebarOpen}
+                            aria-controls="app-sidebar"
+                            onClick={() => setSidebarOpen((open) => !open)}
+                        >
+                            <i className="bi bi-list"></i>
+                        </button>
+                        <Link className="app-brand" to="/">
+                            <span className="brand-icon"><i className="bi bi-heart-pulse-fill"></i></span>
+                            <span>MediCare HMS</span>
+                        </Link>
+                    </div>
 
-                    <button
-                        className="navbar-toggler border-0"
-                        type="button"
-                        aria-label={t("toggleNavigation")}
-                        data-bs-toggle="collapse"
-                        data-bs-target="#nav"
-                    >
-                        <span className="navbar-toggler-icon"></span>
-                    </button>
+                    <div className="app-header-actions">
+                        <NavLink
+                            className={({ isActive }) => `app-home-link${isActive ? " active" : ""}`}
+                            to="/"
+                            end
+                            onClick={closeSidebar}
+                        >
+                            <i className="bi bi-house-door"></i>
+                            <span>Home</span>
+                        </NavLink>
 
-
-
-                    <div className="collapse navbar-collapse" id="nav">
-                        {/* User info + dropdown */}
-                        <div className="dropdown ms-auto">
+                        <div className="dropdown">
                             <button
-                                className="user-chip dropdown-toggle"
+                                className="app-user-button dropdown-toggle"
                                 type="button"
                                 data-bs-toggle="dropdown"
                                 aria-expanded="false"
                             >
                                 <span className="user-avatar">{initials}</span>
-                                <span className="text-start d-none d-sm-block">
-                                    <span className="d-block user-name">{user?.name}</span>
-                                    <span className="d-block user-email">{user?.email}</span>
+                                <span className="app-user-copy">
+                                    <strong>{user?.name}</strong>
+                                    <small>{user?.email}</small>
                                 </span>
                             </button>
-
                             <ul className="dropdown-menu dropdown-menu-end user-menu shadow">
                                 <li className="px-3 py-2 d-flex align-items-center gap-2">
                                     <span className="user-avatar lg">{initials}</span>
@@ -70,25 +87,70 @@ const Layout = () => {
                                 <li><hr className="dropdown-divider" /></li>
                                 <li>
                                     <Link className="dropdown-item" to="/customize">
-                                        <i className="bi bi-sliders me-2"></i>{t("customizeFields")}
+                                        <i className="bi bi-sliders me-2"></i>{tCommon("customizeFields")}
                                     </Link>
                                 </li>
                                 <li>
                                     <button className="dropdown-item text-danger" onClick={handleLogout}>
-                                        <i className="bi bi-box-arrow-right me-2"></i>{t("logout")}
+                                        <i className="bi bi-box-arrow-right me-2"></i>{tCommon("logout")}
                                     </button>
                                 </li>
                             </ul>
                         </div>
                     </div>
                 </div>
-            </nav>
+            </header>
 
-            <main className="container py-4 fade-in">
-                <Outlet />
-            </main>
+            <div className="app-workspace">
+                {sidebarOpen && (
+                    <button
+                        type="button"
+                        className="app-sidebar-backdrop"
+                        aria-label={tCommon("close")}
+                        onClick={closeSidebar}
+                    />
+                )}
+                <aside id="app-sidebar" className={`app-sidebar${sidebarOpen ? " is-open" : ""}`}>
+                    <div className="app-sidebar-heading">HOSPITAL SERVICES</div>
+                    <nav className="app-sidebar-nav" aria-label="Hospital domains">
+                        {domains.map((domain) => (
+                            <NavLink
+                                key={domain.to}
+                                to={domain.to}
+                                className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}
+                                onClick={closeSidebar}
+                            >
+                                <i className={`bi ${domain.icon}`}></i>
+                                <span>{domain.label}</span>
+                                <i className="bi bi-chevron-right app-sidebar-chevron"></i>
+                            </NavLink>
+                        ))}
+                    </nav>
+
+                    <div className="app-sidebar-bottom">
+                        <NavLink
+                            to="/customize"
+                            className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}
+                            onClick={closeSidebar}
+                        >
+                            <i className="bi bi-sliders"></i>
+                            <span>{tCommon("customizeFields")}</span>
+                        </NavLink>
+                        <div className="app-sidebar-note">
+                            <i className="bi bi-heart-pulse-fill"></i>
+                            <span>Care, organized.</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <main className="app-main">
+                    <div className="app-page-container fade-in">
+                        <Outlet />
+                    </div>
+                </main>
+            </div>
         </div>
     );
-}
+};
 
 export default Layout;

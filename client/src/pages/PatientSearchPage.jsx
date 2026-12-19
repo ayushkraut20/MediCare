@@ -62,31 +62,50 @@ const PatientSearchPage = () => {
   };
 
   return (
-    <div>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h3 className="mb-0">{t("searchPageTitle")}</h3>
-        <Link to="/patients/add" className="btn btn-outline-brand">
-          <i className="bi bi-person-plus me-1"></i>{t("searchAddPatient")}
+    <div className="patient-search-page">
+      <section className="patient-page-heading">
+        <div>
+          <span className="page-eyebrow"><i className="bi bi-people-fill"></i>{t("patientWorkspaceLabel")}</span>
+          <h1>{t("searchPageTitle")}</h1>
+          <p>{t("searchPageDescription")}</p>
+        </div>
+        <Link to="/patients/add" className="btn btn-brand patient-add-button">
+          <i className="bi bi-person-plus me-2"></i>{t("searchAddPatient")}
         </Link>
-      </div>
+      </section>
 
-      <div className="card mb-4">
-        <div className="card-body p-3 p-md-4">
+      <section className="patient-search-card">
+        <div className="patient-search-card-heading">
+          <span className="patient-search-card-icon"><i className="bi bi-search"></i></span>
+          <div>
+            <h2>{t("searchPanelTitle")}</h2>
+            <p>{t("searchPanelDescription")}</p>
+          </div>
+        </div>
+        <div className="patient-search-form">
           <PatientSearchForm onSearch={handleSearch} onClear={handleClear} />
         </div>
-      </div>
+      </section>
 
       {searchError && <div className="alert alert-danger" role="alert">{searchError}</div>}
 
       {loading && (
-        <div className="text-center py-4">
-          <div className="spinner-border text-primary"></div>
+        <div className="patient-search-loading" role="status" aria-live="polite">
+          <span className="spinner-border" aria-hidden="true"></span>
+          <span>{t("searchLoading")}</span>
         </div>
       )}
 
       {searched && !loading && (
-        <div className="card fade-in">
-          <div className="card-body p-0">
+        <section className="patient-search-results fade-in">
+          <div className="patient-results-heading">
+            <div>
+              <span className="page-eyebrow"><i className="bi bi-clipboard2-check"></i>{t("searchResultsLabel")}</span>
+              <h2>{t("searchResultsHeading")}</h2>
+            </div>
+            <span className="patient-results-count">{t("searchResultsCount", { count: total })}</span>
+          </div>
+          <div className="patient-results-table">
             <PatientList patients={patients} />
           </div>
           <Pagination
@@ -96,7 +115,17 @@ const PatientSearchPage = () => {
             limit={LIMIT}
             onPageChange={handlePageChange}
           />
-        </div>
+        </section>
+      )}
+
+      {!searched && !loading && (
+        <section className="patient-search-empty">
+          <span className="patient-empty-icon"><i className="bi bi-person-lines-fill"></i></span>
+          <div>
+            <h2>{t("searchEmptyTitle")}</h2>
+            <p>{t("searchEmptyDescription")}</p>
+          </div>
+        </section>
       )}
     </div>
   );

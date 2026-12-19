@@ -173,23 +173,20 @@ body {
 
 /* Login experience */
 .login-wrapper {
-    padding: clamp(16px, 4vw, 48px);
-    background:
-        radial-gradient(ellipse at 10% 12%, rgba(140, 203, 232, 0.3), transparent 34%),
-        radial-gradient(ellipse at 90% 88%, rgba(104, 189, 169, 0.2), transparent 30%),
-        #f2f7f7;
+    padding: 22px;
+    background: linear-gradient(135deg, var(--blue-soft), var(--offwhite));
 }
 
 .login-shell {
-    width: min(1160px, 100%);
-    min-height: min(760px, calc(100vh - 64px));
+    width: min(960px, 100%);
+    min-height: min(610px, calc(100vh - 44px));
     display: grid;
-    grid-template-columns: 1.04fr 0.96fr;
+    grid-template-columns: 1fr 1fr;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 30px;
+    border: 1px solid rgba(31, 58, 77, 0.08);
+    border-radius: 24px;
     background: #fff;
-    box-shadow: 0 28px 80px rgba(24, 67, 78, 0.16);
+    box-shadow: 0 18px 48px rgba(31, 58, 77, 0.12);
 }
 
 .login-showcase {
@@ -199,9 +196,9 @@ body {
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    padding: 38px 44px 28px;
+    padding: 28px 34px 22px;
     color: #fff;
-    background: linear-gradient(145deg, #123f4a 0%, #146d79 56%, #208a8a 100%);
+    background: var(--blue-dark);
     isolation: isolate;
 }
 
@@ -228,7 +225,7 @@ body {
     left: -150px;
     width: 330px;
     height: 330px;
-    background: rgba(111, 209, 185, 0.08);
+    background: rgba(140, 203, 232, 0.1);
 }
 
 .login-brand {
@@ -272,7 +269,7 @@ body {
 .login-showcase-content {
     width: 100%;
     max-width: 470px;
-    margin: 42px auto 28px;
+    margin: 26px auto 20px;
 }
 
 .login-eyebrow,
@@ -287,14 +284,14 @@ body {
 }
 
 .login-eyebrow {
-    margin-bottom: 18px;
-    color: #b7eee0;
+    margin-bottom: 12px;
+    color: var(--blue);
 }
 
 .login-showcase h1 {
     max-width: 440px;
     margin: 0;
-    font-size: clamp(2.15rem, 3.6vw, 3.35rem);
+    font-size: clamp(1.9rem, 3vw, 2.65rem);
     font-weight: 650;
     letter-spacing: -0.055em;
     line-height: 1.08;
@@ -302,7 +299,7 @@ body {
 
 .login-showcase-description {
     max-width: 390px;
-    margin: 18px 0 25px;
+    margin: 12px 0 17px;
     color: rgba(255, 255, 255, 0.76);
     font-size: 0.96rem;
     line-height: 1.7;
@@ -310,7 +307,7 @@ body {
 
 .login-feature-list {
     display: grid;
-    gap: 13px;
+    gap: 9px;
 }
 
 .login-feature {
@@ -328,7 +325,7 @@ body {
     justify-content: center;
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
-    color: #b7eee0;
+    color: var(--blue);
     background: rgba(255, 255, 255, 0.1);
 }
 
@@ -349,12 +346,12 @@ body {
 
 .login-care-card {
     max-width: 365px;
-    margin: 25px 0 0 auto;
-    padding: 16px 18px 13px;
+    margin: 18px 0 0 auto;
+    padding: 13px 15px 11px;
     border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.13);
-    box-shadow: 0 14px 34px rgba(8, 41, 47, 0.12);
+    box-shadow: 0 14px 34px rgba(31, 58, 77, 0.12);
     backdrop-filter: blur(12px);
     transition: transform 220ms ease, background 220ms ease;
 }
@@ -378,8 +375,8 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    color: #126d79;
-    background: #c9f3e7;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
     font-size: 1.1rem;
 }
 
@@ -402,7 +399,7 @@ body {
 
 .login-care-plus {
     margin-left: auto;
-    color: #b7eee0;
+    color: var(--blue);
     font-size: 1.05rem;
 }
 
@@ -420,7 +417,7 @@ body {
     right: 0;
     left: 0;
     height: 1px;
-    background: rgba(201, 243, 231, 0.38);
+    background: rgba(140, 203, 232, 0.45);
     content: "";
 }
 
@@ -430,7 +427,7 @@ body {
     left: 12%;
     width: 76%;
     height: 24px;
-    background: linear-gradient(135deg, transparent 0 39%, #b7eee0 40% 42%, transparent 43% 48%, #b7eee0 49% 51%, transparent 52% 56%, #b7eee0 57% 59%, transparent 60%);
+    background: linear-gradient(135deg, transparent 0 39%, var(--blue) 40% 42%, transparent 43% 48%, var(--blue) 49% 51%, transparent 52% 56%, var(--blue) 57% 59%, transparent 60%);
     animation: heartbeatDrift 3.8s ease-in-out infinite;
 }
 
@@ -452,7 +449,7 @@ body {
 
 .login-showcase-footer i {
     margin-right: 5px;
-    color: #b7eee0;
+    color: var(--blue);
 }
 
 .login-footer-dot {
@@ -466,10 +463,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 54px clamp(38px, 5vw, 72px);
-    background:
-        radial-gradient(ellipse at 100% 0%, rgba(223, 242, 240, 0.5), transparent 32%),
-        #fff;
+    padding: 34px clamp(28px, 4vw, 48px);
+    background: #fff;
 }
 
 .login-panel-content {
@@ -482,7 +477,7 @@ body {
 }
 
 .login-heading {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 .login-heading-icon {
@@ -491,11 +486,11 @@ body {
     height: 46px;
     align-items: center;
     justify-content: center;
-    margin-bottom: 20px;
-    border: 1px solid #d9efeb;
+    margin-bottom: 15px;
+    border: 1px solid var(--blue);
     border-radius: 15px;
-    color: #157b78;
-    background: #eff9f6;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
     font-size: 1.2rem;
     animation: loginIconIn 500ms ease both;
 }
@@ -503,13 +498,13 @@ body {
 .login-heading-kicker {
     display: block;
     margin-bottom: 7px;
-    color: #398f8a;
+    color: var(--blue-dark);
     font-size: 0.62rem;
 }
 
 .login-heading h2 {
     margin: 0 0 7px;
-    color: #183a43;
+    color: var(--ink);
     font-size: 2rem;
     font-weight: 700;
     letter-spacing: -0.05em;
@@ -517,7 +512,7 @@ body {
 
 .login-heading p {
     margin: 0;
-    color: #778a8e;
+    color: #647d8b;
     font-size: 0.88rem;
     line-height: 1.55;
 }
@@ -533,7 +528,7 @@ body {
 }
 
 .login-field .form-label {
-    color: #344f55;
+    color: var(--ink);
     font-size: 0.77rem;
     font-weight: 650 !important;
 }
@@ -541,22 +536,22 @@ body {
 .login-field .login-input {
     min-height: 52px;
     padding: 0.72rem 2.8rem;
-    border: 1px solid #dfe9e8;
+    border: 1px solid rgba(31, 58, 77, 0.18);
     border-radius: 12px;
-    color: #183a43;
-    background: #f8fbfa;
+    color: var(--ink);
+    background: var(--offwhite);
     font-size: 0.88rem;
     transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
 .login-field .login-input::placeholder {
-    color: #9aabad;
+    color: #647d8b;
 }
 
 .login-field .login-input:focus {
-    border-color: #58aaa2;
+    border-color: var(--blue-dark);
     background: #fff;
-    box-shadow: 0 0 0 4px rgba(67, 157, 148, 0.12);
+    box-shadow: 0 0 0 4px rgba(59, 143, 181, 0.14);
 }
 
 .login-field-icon {
@@ -564,7 +559,7 @@ body {
     z-index: 1;
     top: 40px;
     left: 15px;
-    color: #779493;
+    color: #647d8b;
     font-size: 0.95rem;
     pointer-events: none;
 }
@@ -576,14 +571,14 @@ body {
 .login-eye-btn {
     top: 32px;
     right: 8px;
-    color: #779493;
+    color: #647d8b;
     border-radius: 8px;
 }
 
 .login-eye-btn:hover,
 .login-eye-btn:focus-visible {
-    color: #157b78;
-    background: #eaf5f2;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
 }
 
 .login-form-options {
@@ -595,17 +590,17 @@ body {
 }
 
 .login-form-options > span {
-    color: #7d9293;
+    color: #647d8b;
 }
 
 .login-form-options > span i {
     margin-right: 5px;
-    color: #4a9d8e;
+    color: var(--blue-dark);
 }
 
 .login-form-options a,
 .login-register a {
-    color: #167c79;
+    color: var(--blue-dark);
     font-weight: 650;
     text-decoration: none;
     text-underline-offset: 3px;
@@ -613,7 +608,7 @@ body {
 
 .login-form-options a:hover,
 .login-register a:hover {
-    color: #0c5d5c;
+    color: var(--ink);
     text-decoration: underline;
 }
 
@@ -621,8 +616,8 @@ body {
     min-height: 52px;
     border: 0;
     border-radius: 12px;
-    background: linear-gradient(105deg, #176f78, #218e87);
-    box-shadow: 0 9px 18px rgba(25, 122, 123, 0.2);
+    background: var(--blue-dark);
+    box-shadow: 0 9px 18px rgba(59, 143, 181, 0.2);
     font-size: 0.9rem;
     font-weight: 650;
     letter-spacing: 0.015em;
@@ -632,7 +627,7 @@ body {
 .login-submit:hover:not(:disabled) {
     transform: translateY(-2px);
     filter: brightness(1.05);
-    box-shadow: 0 12px 24px rgba(25, 122, 123, 0.26);
+    box-shadow: 0 12px 24px rgba(59, 143, 181, 0.26);
 }
 
 .login-submit:active:not(:disabled) {
@@ -642,22 +637,22 @@ body {
 .login-register {
     margin-top: 22px;
     padding-top: 21px;
-    border-top: 1px solid #edf2f1;
-    color: #778a8e;
+    border-top: 1px solid rgba(31, 58, 77, 0.1);
+    color: #647d8b;
     font-size: 0.78rem;
     text-align: center;
 }
 
 .login-panel-footer {
-    margin: 48px 0 0;
-    color: #9aabad;
+    margin: 28px 0 0;
+    color: #647d8b;
     font-size: 0.68rem;
     text-align: center;
 }
 
 .login-panel-footer i {
     margin-right: 5px;
-    color: #4a9d8e;
+    color: var(--blue-dark);
 }
 
 @keyframes heartbeatDrift {
@@ -950,62 +945,6 @@ body {
     background: var(--blue-soft);
 }
 
-/* Quick action square boxes */
-.action-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    width: 100%;
-    max-width: 350px;
-    min-height: 220px;
-    padding: 16px;
-    background: #fff;
-    color: var(--ink);
-    border-radius: 20px;
-    border: 1px solid var(--blue-soft);
-    box-shadow: 0 4px 14px rgba(59, 143, 181, 0.12);
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
-}
-
-.action-box small {
-    color: #6b8494;
-    transition: color 0.2s;
-}
-
-.action-icon {
-    width: 68px;
-    height: 68px;
-    border-radius: 20px;
-    background: var(--blue-soft);
-    color: var(--blue-dark);
-    font-size: 1.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-    transition: background 0.2s, color 0.2s, transform 0.2s;
-}
-
-.action-box:hover {
-    transform: translateY(-6px);
-    background: var(--blue-dark);
-    color: #fff;
-    box-shadow: 0 14px 28px rgba(59, 143, 181, 0.3);
-}
-
-.action-box:hover small {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.action-box:hover .action-icon {
-    background: #fff;
-    color: var(--blue-dark);
-    transform: scale(1.08);
-}
-
 /* Date input: value nasel tar dd/mm/yyyy hide */
 input[type="date"].date-empty::-webkit-datetime-edit {
   color: transparent;
@@ -1044,10 +983,6 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
         width: 100%;
     }
 
-    .action-box {
-        max-width: none;
-        min-height: 190px;
-    }
 }
 
 @media (max-width: 767.98px) {
@@ -1121,5 +1056,794 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
 @media (max-width: 575.98px) {
     .app-snackbar {
         width: auto;
+    }
+}
+
+/* Authenticated hospital workspace */
+.app-layout {
+    min-height: 100vh;
+    background: var(--offwhite);
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1040;
+    border-bottom: 1px solid rgba(31, 58, 77, 0.1);
+    background: #fff;
+}
+
+.app-header-inner {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 30px;
+}
+
+.app-header-brand-group,
+.app-header-actions,
+.app-brand,
+.app-home-link {
+    display: flex;
+    align-items: center;
+}
+
+.app-header-brand-group {
+    gap: 12px;
+}
+
+.app-brand {
+    gap: 10px;
+    color: var(--ink);
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+}
+
+.app-brand:hover {
+    color: var(--blue-dark);
+}
+
+.app-header .brand-icon {
+    width: 36px;
+    height: 36px;
+}
+
+.app-header-actions {
+    gap: 20px;
+}
+
+.app-home-link {
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.app-home-link:hover,
+.app-home-link.active {
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+}
+
+.app-home-link i {
+    font-size: 1.02rem;
+}
+
+.app-user-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    color: var(--ink);
+    background: #fff;
+    text-align: left;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.app-user-button:hover,
+.app-user-button.show {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+}
+
+.app-user-copy {
+    display: grid;
+    max-width: 180px;
+    gap: 1px;
+}
+
+.app-user-copy strong {
+    overflow: hidden;
+    font-size: 0.8rem;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-user-copy small {
+    overflow: hidden;
+    color: #647d8b;
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.app-menu-toggle {
+    display: none;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    font-size: 1.35rem;
+}
+
+.app-workspace {
+    display: grid;
+    min-height: calc(100vh - 68px);
+    grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.app-sidebar {
+    position: sticky;
+    top: 68px;
+    display: flex;
+    height: calc(100vh - 68px);
+    flex-direction: column;
+    padding: 26px 15px 18px;
+    border-right: 1px solid rgba(31, 58, 77, 0.1);
+    background: #fff;
+}
+
+.app-sidebar-heading {
+    margin: 0 10px 12px;
+    color: #647d8b;
+    font-size: 0.65rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+.app-sidebar-nav {
+    display: grid;
+    gap: 5px;
+}
+
+.app-sidebar-link {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 11px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 550;
+    text-decoration: none;
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.app-sidebar-link > i:first-child {
+    width: 20px;
+    color: var(--blue-dark);
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.app-sidebar-link:hover,
+.app-sidebar-link.active {
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+}
+
+.app-sidebar-link:hover {
+    transform: translateX(2px);
+}
+
+.app-sidebar-chevron {
+    margin-left: auto;
+    color: var(--blue-dark);
+    font-size: 0.68rem;
+    opacity: 0;
+}
+
+.app-sidebar-link.active .app-sidebar-chevron {
+    opacity: 0.75;
+}
+
+.app-sidebar-bottom {
+    display: grid;
+    gap: 16px;
+    margin-top: auto;
+}
+
+.app-sidebar-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 6px;
+    padding: 14px 10px 0;
+    border-top: 1px solid rgba(31, 58, 77, 0.1);
+    color: #647d8b;
+    font-size: 0.73rem;
+}
+
+.app-sidebar-note i {
+    color: var(--blue-dark);
+}
+
+.app-main {
+    min-width: 0;
+    background: var(--offwhite);
+}
+
+.app-page-container {
+    width: min(1280px, 100%);
+    margin: 0 auto;
+    padding: 34px clamp(20px, 4vw, 48px) 48px;
+}
+
+.app-sidebar-backdrop {
+    display: none;
+}
+
+/* Home service overview */
+.home-welcome {
+    display: flex;
+    min-height: 150px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 34px;
+    padding: 28px clamp(24px, 4vw, 42px);
+    overflow: hidden;
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    background: linear-gradient(110deg, var(--blue-soft), #fff);
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    color: var(--blue-dark);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.home-welcome h1,
+.patient-page-heading h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+}
+
+.home-welcome p,
+.patient-page-heading p {
+    margin: 8px 0 0;
+    color: #647d8b;
+    font-size: 0.9rem;
+}
+
+.home-welcome-mark {
+    display: inline-flex;
+    width: 92px;
+    height: 92px;
+    flex: 0 0 92px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(59, 143, 181, 0.28);
+    border-radius: 26px;
+    color: var(--blue-dark);
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 2.25rem;
+    transform: rotate(4deg);
+}
+
+.home-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 17px;
+}
+
+.home-section-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.18rem;
+    font-weight: 700;
+}
+
+.home-section-heading p {
+    margin: 4px 0 0;
+    color: #647d8b;
+    font-size: 0.8rem;
+}
+
+.home-domain-count,
+.patient-results-count {
+    padding: 6px 11px;
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    font-size: 0.72rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.home-domain-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.home-domain-card {
+    position: relative;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(59, 143, 181, 0.2);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(31, 58, 77, 0.05);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.home-domain-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: 0 12px 25px rgba(31, 58, 77, 0.1);
+}
+
+.home-domain-main {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.home-domain-icon {
+    display: inline-flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    font-size: 1.25rem;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.home-domain-card:hover .home-domain-icon {
+    transform: scale(1.06);
+    color: #fff;
+    background: var(--blue-dark);
+}
+
+.home-domain-arrow {
+    position: absolute;
+    top: 24px;
+    right: 22px;
+    color: var(--blue-dark);
+    font-size: 1rem;
+    opacity: 0.65;
+    transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.home-domain-card:hover .home-domain-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+}
+
+.home-domain-main h3 {
+    margin: 16px 0 5px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.home-domain-main p {
+    min-height: 38px;
+    margin: 0;
+    color: #647d8b;
+    font-size: 0.8rem;
+    line-height: 1.55;
+}
+
+.home-domain-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 16px;
+    color: var(--blue-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.home-domain-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(31, 58, 77, 0.1);
+    color: var(--blue-dark);
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.home-domain-secondary:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Patient search workspace */
+.patient-search-page {
+    display: grid;
+    gap: 22px;
+}
+
+.patient-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-bottom: 2px;
+}
+
+.patient-page-heading .page-eyebrow {
+    margin-bottom: 7px;
+}
+
+.patient-add-button {
+    flex: 0 0 auto;
+    border-radius: 10px;
+    padding: 10px 15px;
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.patient-search-card,
+.patient-search-results,
+.patient-search-empty {
+    border: 1px solid rgba(59, 143, 181, 0.2);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(31, 58, 77, 0.05);
+}
+
+.patient-search-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(31, 58, 77, 0.1);
+}
+
+.patient-search-card-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+}
+
+.patient-search-card-heading h2,
+.patient-results-heading h2,
+.patient-search-empty h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+.patient-search-card-heading p,
+.patient-search-empty p {
+    margin: 4px 0 0;
+    color: #647d8b;
+    font-size: 0.78rem;
+}
+
+.patient-search-form {
+    padding: 22px 24px 24px;
+}
+
+.patient-search-form .form-label {
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.patient-search-form .form-control,
+.patient-search-form .form-select {
+    min-height: 42px;
+    border-color: rgba(31, 58, 77, 0.18);
+    border-radius: 9px;
+    background-color: #fff;
+}
+
+.patient-search-form .form-control:focus,
+.patient-search-form .form-select:focus {
+    border-color: var(--blue-dark);
+    box-shadow: 0 0 0 3px rgba(59, 143, 181, 0.14);
+}
+
+.patient-search-form .btn {
+    min-width: 115px;
+    border-radius: 9px;
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.patient-search-loading {
+    display: flex;
+    min-height: 132px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(59, 143, 181, 0.2);
+    border-radius: 16px;
+    color: var(--blue-dark);
+    background: #fff;
+    font-size: 0.82rem;
+}
+
+.patient-search-loading .spinner-border {
+    width: 1.2rem;
+    height: 1.2rem;
+    border-width: 2px;
+    color: var(--blue-dark);
+}
+
+.patient-search-empty {
+    display: flex;
+    min-height: 130px;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+}
+
+.patient-empty-icon {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    font-size: 1.25rem;
+}
+
+.patient-search-results {
+    overflow: hidden;
+}
+
+.patient-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(31, 58, 77, 0.1);
+}
+
+.patient-results-heading .page-eyebrow {
+    margin-bottom: 4px;
+    font-size: 0.6rem;
+}
+
+.patient-results-table .table {
+    background: #fff;
+}
+
+.patient-results-table .table th {
+    color: var(--ink);
+    background: var(--blue-soft);
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+
+.patient-results-table .table td {
+    color: var(--ink);
+    font-size: 0.8rem;
+}
+
+.patient-results-table .badge {
+    color: var(--blue-dark) !important;
+    background: var(--blue-soft) !important;
+}
+
+.patient-search-results > .d-flex {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(31, 58, 77, 0.1);
+}
+
+@media (max-width: 767.98px) {
+    .app-header-inner {
+        min-height: 62px;
+        padding: 0 16px;
+    }
+
+    .app-menu-toggle {
+        display: inline-flex;
+    }
+
+    .app-brand {
+        font-size: 0.94rem;
+    }
+
+    .app-header-actions {
+        gap: 8px;
+    }
+
+    .app-home-link {
+        padding: 8px;
+    }
+
+    .app-home-link span {
+        display: none;
+    }
+
+    .app-workspace {
+        display: block;
+        min-height: calc(100vh - 62px);
+    }
+
+    .app-sidebar {
+        position: fixed;
+        z-index: 1032;
+        top: 62px;
+        bottom: 0;
+        left: 0;
+        width: min(290px, calc(100vw - 54px));
+        height: auto;
+        transform: translateX(-105%);
+        transition: transform 200ms ease;
+        box-shadow: 12px 0 28px rgba(31, 58, 77, 0.1);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .app-sidebar-backdrop {
+        position: fixed;
+        z-index: 1031;
+        inset: 62px 0 0;
+        display: block;
+        width: 100%;
+        border: 0;
+        background: rgba(31, 58, 77, 0.35);
+    }
+
+    .app-page-container {
+        padding-top: 24px;
+    }
+
+    .home-welcome {
+        min-height: 128px;
+        margin-bottom: 26px;
+        padding: 22px;
+    }
+
+    .home-welcome-mark {
+        width: 66px;
+        height: 66px;
+        flex-basis: 66px;
+        border-radius: 20px;
+        font-size: 1.7rem;
+    }
+
+    .home-domain-grid {
+        gap: 12px;
+    }
+
+    .home-domain-card {
+        padding: 17px;
+    }
+
+    .patient-page-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .app-user-copy {
+        display: none;
+    }
+
+    .app-user-button {
+        padding-right: 5px;
+    }
+
+    .app-page-container {
+        padding: 20px 15px 34px;
+    }
+
+    .home-welcome {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .home-welcome-mark {
+        width: 48px;
+        height: 48px;
+        flex-basis: 48px;
+        border-radius: 14px;
+        font-size: 1.25rem;
+    }
+
+    .home-section-heading {
+        align-items: flex-start;
+    }
+
+    .home-domain-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-domain-main p {
+        min-height: 0;
+    }
+
+    .patient-page-heading {
+        display: grid;
+        justify-items: start;
+    }
+
+    .patient-add-button {
+        width: 100%;
+    }
+
+    .patient-search-card-heading {
+        padding: 16px;
+    }
+
+    .patient-search-form {
+        padding: 17px 16px 20px;
+    }
+
+    .patient-results-heading {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .patient-search-empty {
+        align-items: flex-start;
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-sidebar,
+    .app-sidebar-link,
+    .home-domain-card,
+    .home-domain-icon,
+    .home-domain-arrow {
+        transition: none;
     }
 }

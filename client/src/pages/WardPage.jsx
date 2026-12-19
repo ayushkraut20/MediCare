@@ -11,6 +11,8 @@ import {
 import useWardApi from "../hooks/useWardApi";
 import useTranslation from "../hooks/useTranslation";
 import useSnackbar from "../hooks/useSnackbar";
+import { useFieldConfig } from "../context/FieldConfigContext";
+import useConfiguredForm from "../hooks/useConfiguredForm";
 
 const initialForm = {
   name: "",
@@ -28,6 +30,7 @@ const WardPage = () => {
   const { getWards, createWard, deleteWard } = useWardApi();
   const { t } = useTranslation("wards");
   const { showSnackbar } = useSnackbar();
+  const { getDefaultValue, isVisible } = useFieldConfig();
 
   const loadWards = useCallback(async () => {
     try {
@@ -47,11 +50,16 @@ const WardPage = () => {
   }, [loadWards]);
 
   const formik = useFormik({
-    initialValues: initialForm,
+    initialValues: Object.fromEntries(
+      Object.entries(initialForm).map(([name, value]) => [name, getDefaultValue("wardCreate", name, value)])
+    ),
     onSubmit: async (values, { resetForm }) => {
       try {
         setError("");
-        await createWard({ ...values, bedCount: Number(values.bedCount) });
+        const payload = Object.fromEntries(
+          Object.entries(values).filter(([name]) => isVisible("wardCreate", name))
+        );
+        await createWard({ ...payload, bedCount: Number(payload.bedCount) });
         showSnackbar(t("wardAdded"));
         resetForm();
         await loadWards();
@@ -60,6 +68,7 @@ const WardPage = () => {
       }
     },
   });
+  const { isVisible: show } = useConfiguredForm("wardCreate", formik);
 
   const handleDeleteWard = async (ward) => {
     try {
@@ -93,7 +102,7 @@ const WardPage = () => {
           <h5 className="mb-3">{t("pageCreateTitle")}</h5>
           <form onSubmit={formik.handleSubmit}>
             <div className="row g-3 align-items-end">
-              <InputField
+              {show("name") && <InputField
                 column={3}
                 label={t("name")}
                 name="name"
@@ -104,8 +113,8 @@ const WardPage = () => {
                 error={formik.errors.name}
                 touched={formik.touched.name}
                 required
-              />
-              <SelectField
+              />}
+              {show("wardType") && <SelectField
                 column={3}
                 label={t("type")}
                 name="wardType"
@@ -121,8 +130,8 @@ const WardPage = () => {
                   label: t(WARD_TYPE_TRANSLATION_KEYS[wardType]),
                 }))}
                 includeEmpty={false}
-              />
-              <InputField
+              />}
+              {show("floor") && <InputField
                 column={2}
                 label={t("floor")}
                 name="floor"
@@ -133,8 +142,8 @@ const WardPage = () => {
                 error={formik.errors.floor}
                 touched={formik.touched.floor}
                 required
-              />
-              <InputField
+              />}
+              {show("bedCount") && <InputField
                 column={2}
                 label={t("bedCount")}
                 name="bedCount"
@@ -148,7 +157,7 @@ const WardPage = () => {
                 error={formik.errors.bedCount}
                 touched={formik.touched.bedCount}
                 required
-              />
+              />}
               <div className="col-md-2">
                 <button className="btn btn-brand w-100" type="submit" disabled={formik.isSubmitting}>
                   {formik.isSubmitting ? t("createCreating") : t("createSubmit")}

@@ -7,6 +7,7 @@ import { useFieldConfig } from "../../context/FieldConfigContext";
 import { onlyNumbers, onlyAlphabets } from "../../utils/inputFilters";
 import { PATIENT_SEX_OPTIONS } from "./data/patientOptions";
 import useTranslation from "../../hooks/useTranslation";
+import useConfiguredForm from "../../hooks/useConfiguredForm";
 
 const initialValues = {
   barcode: "",
@@ -18,23 +19,20 @@ const initialValues = {
 };
 
 const PatientSearchForm = ({ onSearch, onClear }) => {
-  const { isVisible } = useFieldConfig();
+  const { getDefaultValue, isVisible } = useFieldConfig();
   const { t } = useTranslation("patients");
-  const show = (name) => isVisible("search", name);
-
-  const noFields = Object.keys(initialValues).every((n) => !show(n));
-
-  const handleSubmit = (values) => {
-    const visibleValues = Object.fromEntries(
-      Object.entries(values).filter(([key]) => show(key))
-    );
-    onSearch(visibleValues);
-  };
-
+  const defaultValues = Object.fromEntries(
+    Object.keys(initialValues).map((name) => [name, getDefaultValue("search", name, initialValues[name])])
+  );
   const formik = useFormik({
-    initialValues,
-    onSubmit: handleSubmit,
+    initialValues: defaultValues,
+    onSubmit: (values) => onSearch(
+      Object.fromEntries(Object.entries(values).filter(([name]) => isVisible("search", name)))
+    ),
   });
+  const { isVisible: show } = useConfiguredForm("search", formik);
+
+  const noFields = Object.keys(initialValues).every((name) => !show(name));
 
   return (
     <form onSubmit={formik.handleSubmit}>

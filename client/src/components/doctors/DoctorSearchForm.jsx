@@ -2,6 +2,8 @@ import { useFormik } from "formik";
 import InputField from "../common/InputField";
 import { onlyAlphabets, onlyNumbers } from "../../utils/inputFilters";
 import useTranslation from "../../hooks/useTranslation";
+import { useFieldConfig } from "../../context/FieldConfigContext";
+import useConfiguredForm from "../../hooks/useConfiguredForm";
 
 const initialValues = {
   drName: "",
@@ -12,15 +14,22 @@ const initialValues = {
 
 const DoctorSearchForm = ({ onSearch, onClear }) => {
   const { t } = useTranslation("doctors");
+  const { getDefaultValue, isVisible } = useFieldConfig();
+  const defaults = Object.fromEntries(
+    Object.keys(initialValues).map((name) => [name, getDefaultValue("doctorSearch", name, initialValues[name])])
+  );
   const formik = useFormik({
-    initialValues,
-    onSubmit: onSearch,
+    initialValues: defaults,
+    onSubmit: (values) => onSearch(
+      Object.fromEntries(Object.entries(values).filter(([name]) => isVisible("doctorSearch", name)))
+    ),
   });
+  const { isVisible: show } = useConfiguredForm("doctorSearch", formik);
 
   return (
     <form onSubmit={formik.handleSubmit}>
       <div className="row g-3">
-        <InputField
+        {show("drName") && <InputField
           column={6}
           label={t("firstName")}
           name="drName"
@@ -30,8 +39,8 @@ const DoctorSearchForm = ({ onSearch, onClear }) => {
           onBlur={formik.handleBlur}
           error={formik.errors.drName}
           touched={formik.touched.drName}
-        />
-        <InputField
+        />}
+        {show("drSurname") && <InputField
           column={6}
           label={t("surname")}
           name="drSurname"
@@ -41,8 +50,8 @@ const DoctorSearchForm = ({ onSearch, onClear }) => {
           onBlur={formik.handleBlur}
           error={formik.errors.drSurname}
           touched={formik.touched.drSurname}
-        />
-        <InputField
+        />}
+        {show("drMobile") && <InputField
           column={6}
           label={t("mobile")}
           name="drMobile"
@@ -54,8 +63,8 @@ const DoctorSearchForm = ({ onSearch, onClear }) => {
           onBlur={formik.handleBlur}
           error={formik.errors.drMobile}
           touched={formik.touched.drMobile}
-        />
-        <InputField
+        />}
+        {show("drEmail") && <InputField
           column={6}
           label={t("email")}
           name="drEmail"
@@ -65,7 +74,7 @@ const DoctorSearchForm = ({ onSearch, onClear }) => {
           onBlur={formik.handleBlur}
           error={formik.errors.drEmail}
           touched={formik.touched.drEmail}
-        />
+        />}
       </div>
 
       <div className="d-flex flex-column flex-sm-row gap-2 mt-3">

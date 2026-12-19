@@ -13,14 +13,14 @@ import {
 import usePatientApi from "../../hooks/usePatientApi";
 import useTranslation from "../../hooks/useTranslation";
 import useSnackbar from "../../hooks/useSnackbar";
+import useConfiguredForm from "../../hooks/useConfiguredForm";
 
 const MedicationForm = ({ patient, onAdded }) => {
-  const { isVisible } = useFieldConfig();
+  const { getDefaultValue } = useFieldConfig();
   const { createMedication } = usePatientApi();
   const { t } = useTranslation("patients");
   const { showSnackbar } = useSnackbar();
   const [dialog, setDialog] = useState(null);
-  const show = (name) => isVisible("medication", name);
 
   const handleSubmit = async (values, { resetForm, setSubmitting }) => {
     try {
@@ -41,12 +41,12 @@ const MedicationForm = ({ patient, onAdded }) => {
 
   const formik = useFormik({
     initialValues: {
-      medicineName: "",
-      dosage: "",
-      frequency: "",
-      startDate: "",
-      endDate: "",
-      notes: "",
+      medicineName: getDefaultValue("medication", "medicineName"),
+      dosage: getDefaultValue("medication", "dosage"),
+      frequency: getDefaultValue("medication", "frequency"),
+      startDate: getDefaultValue("medication", "startDate"),
+      endDate: getDefaultValue("medication", "endDate"),
+      notes: getDefaultValue("medication", "notes"),
     },
     validationSchema: Yup.object({
       medicineName: Yup.string().trim().required(t("medicineNameRequired")),
@@ -62,6 +62,7 @@ const MedicationForm = ({ patient, onAdded }) => {
     }),
     onSubmit: handleSubmit,
   });
+  const { isVisible: show } = useConfiguredForm("medication", formik);
 
   return (
     <div>

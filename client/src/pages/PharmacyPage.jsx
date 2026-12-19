@@ -7,6 +7,8 @@ import usePharmacyApi from "../hooks/usePharmacyApi";
 import useTranslation from "../hooks/useTranslation";
 import { getMedicationFrequencyLabel } from "../components/patients/data/medicationOptions";
 import useSnackbar from "../hooks/useSnackbar";
+import { useFieldConfig } from "../context/FieldConfigContext";
+import useConfiguredForm from "../hooks/useConfiguredForm";
 
 const currency = new Intl.NumberFormat("en-IN", {
   style: "currency",
@@ -20,6 +22,7 @@ const PharmacyPage = () => {
   const { t } = useTranslation("pharmacy");
   const { t: translatePatient } = useTranslation("patients");
   const { showSnackbar } = useSnackbar();
+  const { getDefaultValue, isVisible } = useFieldConfig();
   const { getPatientMedications } = usePatientApi();
   const {
     createPharmacyBill,
@@ -122,6 +125,7 @@ const PharmacyPage = () => {
   const handleSearch = async (values) => {
     const filters = Object.fromEntries(
       Object.entries(values)
+        .filter(([field]) => isVisible("pharmacySearch", field))
         .map(([field, value]) => [field, value.trim()])
         .filter(([, value]) => value)
     );
@@ -146,12 +150,13 @@ const PharmacyPage = () => {
 
   const searchFormik = useFormik({
     initialValues: {
-      givenName: "",
-      familyName: "",
-      barcode: "",
+      givenName: getDefaultValue("pharmacySearch", "givenName"),
+      familyName: getDefaultValue("pharmacySearch", "familyName"),
+      barcode: getDefaultValue("pharmacySearch", "barcode"),
     },
     onSubmit: handleSearch,
   });
+  const { isVisible: showSearchField } = useConfiguredForm("pharmacySearch", searchFormik);
 
   const handleSelectPatient = (selectedPatient) => {
     setPatient(selectedPatient);
@@ -174,7 +179,7 @@ const PharmacyPage = () => {
       <section className="card mb-4 pharmacy-no-print" aria-label={t("searchTitle")}>
         <div className="card-body">
           <form className="row g-3 align-items-end" onSubmit={searchFormik.handleSubmit}>
-            <InputField
+            {showSearchField("givenName") && <InputField
               column={4}
               label={t("searchFirstName")}
               id="pharmacy-first-name"
@@ -189,8 +194,8 @@ const PharmacyPage = () => {
               onBlur={searchFormik.handleBlur}
               error={searchFormik.errors.givenName}
               touched={searchFormik.touched.givenName}
-            />
-            <InputField
+            />}
+            {showSearchField("familyName") && <InputField
               column={4}
               label={t("searchLastName")}
               id="pharmacy-last-name"
@@ -205,8 +210,8 @@ const PharmacyPage = () => {
               onBlur={searchFormik.handleBlur}
               error={searchFormik.errors.familyName}
               touched={searchFormik.touched.familyName}
-            />
-            <InputField
+            />}
+            {showSearchField("barcode") && <InputField
               column={4}
               label={t("searchBarcode")}
               id="pharmacy-barcode"
@@ -221,7 +226,7 @@ const PharmacyPage = () => {
               onBlur={searchFormik.handleBlur}
               error={searchFormik.errors.barcode}
               touched={searchFormik.touched.barcode}
-            />
+            />}
             <div className="col-12 d-flex justify-content-end">
               <button type="submit" className="btn btn-brand" disabled={searchFormik.isSubmitting}>
                 {searchFormik.isSubmitting ? t("searchSearching") : t("searchSubmit")}
@@ -296,8 +301,14 @@ const PharmacyPage = () => {
                                   onChange={(event) => {
                                     billingFormik.handleChange(event);
                                     if (event.target.checked) {
-                                      billingFormik.setFieldValue(`items.${medicationId}.quantity`, "1");
-                                      billingFormik.setFieldValue(`items.${medicationId}.unitPrice`, "");
+                                      billingFormik.setFieldValue(
+                                        `items.${medicationId}.quantity`,
+                                        getDefaultValue("pharmacyBilling", "quantity", "1")
+                                      );
+                                      billingFormik.setFieldValue(
+                                        `items.${medicationId}.unitPrice`,
+                                        getDefaultValue("pharmacyBilling", "unitPrice")
+                                      );
                                     }
                                   }}
                                   onBlur={billingFormik.handleBlur}

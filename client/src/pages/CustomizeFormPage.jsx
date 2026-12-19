@@ -8,6 +8,12 @@ import useTranslation from "../hooks/useTranslation";
 const PREVIEW = {
     search: { to: "/patients", labelKey: "formSearchPreview" },
     medication: { to: "/patients", labelKey: "formMedicationPreview" },
+    patientCreate: { to: "/patients/add", labelKey: "formOpenPage" },
+    doctorSearch: { to: "/doctors", labelKey: "formOpenPage" },
+    doctorProfile: { to: "/doctors/add", labelKey: "formOpenPage" },
+    wardCreate: { to: "/wards", labelKey: "formOpenPage" },
+    pharmacySearch: { to: "/pharmacy", labelKey: "formOpenPage" },
+    pharmacyBilling: { to: "/pharmacy", labelKey: "formOpenPage" },
 };
 
 const CustomizeFormPage = () => {

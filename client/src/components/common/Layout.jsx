@@ -1,12 +1,16 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useCallback, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import useTranslation from "../../hooks/useTranslation";
+import { getCustomizableForms } from "../../utils/customizableForms";
+import FieldCustomizationModal from "./FieldCustomizationModal";
 
 const Layout = () => {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [customizationOpen, setCustomizationOpen] = useState(false);
     const { t: tCommon } = useTranslation("common");
     const { t: tHome } = useTranslation("home");
 
@@ -30,6 +34,8 @@ const Layout = () => {
     ];
 
     const closeSidebar = () => setSidebarOpen(false);
+    const closeCustomization = useCallback(() => setCustomizationOpen(false), []);
+    const customizableForms = getCustomizableForms(location.pathname);
 
     return (
         <div className="app-layout">
@@ -53,6 +59,14 @@ const Layout = () => {
                     </div>
 
                     <div className="app-header-actions">
+                        <button
+                            type="button"
+                            className="app-customize-trigger"
+                            onClick={() => setCustomizationOpen(true)}
+                        >
+                            <i className="bi bi-sliders"></i>
+                            <span>{tCommon("customizeFields")}</span>
+                        </button>
                         <NavLink
                             className={({ isActive }) => `app-home-link${isActive ? " active" : ""}`}
                             to="/"
@@ -149,6 +163,12 @@ const Layout = () => {
                     </div>
                 </main>
             </div>
+            {customizationOpen && (
+                <FieldCustomizationModal
+                    formKeys={customizableForms}
+                    onClose={closeCustomization}
+                />
+            )}
         </div>
     );
 };

@@ -1,9 +1,15 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { FieldConfigProvider } from "../../context/FieldConfigContext";
 import DoctorForm from "./DoctorForm";
+
+const renderDoctorForm = (form) =>
+  render(form, {
+    wrapper: ({ children }) => <FieldConfigProvider>{children}</FieldConfigProvider>,
+  });
 
 test("filters digits from doctor names and non-digits from mobile numbers", async () => {
   const onSubmit = jest.fn();
-  render(<DoctorForm onSubmit={onSubmit} submitText="Add Doctor" />);
+  renderDoctorForm(<DoctorForm onSubmit={onSubmit} submitText="Add Doctor" />);
 
   fireEvent.change(screen.getByLabelText(/First Name/), {
     target: { value: "Anita123" },
@@ -35,7 +41,7 @@ test("filters digits from doctor names and non-digits from mobile numbers", asyn
 
 test("validates required doctor fields with the useFormik Yup schema", async () => {
   const onSubmit = jest.fn();
-  render(<DoctorForm onSubmit={onSubmit} submitText="Add Doctor" />);
+  renderDoctorForm(<DoctorForm onSubmit={onSubmit} submitText="Add Doctor" />);
 
   fireEvent.click(screen.getByRole("button", { name: "Add Doctor" }));
 

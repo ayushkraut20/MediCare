@@ -3,6 +3,8 @@ import * as Yup from "yup";
 import InputField from "../common/InputField";
 import { onlyAlphabets, onlyNumbers } from "../../utils/inputFilters";
 import useTranslation from "../../hooks/useTranslation";
+import { useFieldConfig } from "../../context/FieldConfigContext";
+import useConfiguredForm from "../../hooks/useConfiguredForm";
 
 const empty = {
   drName: "",
@@ -13,8 +15,12 @@ const empty = {
 
 const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
   const { t } = useTranslation("doctors");
+  const { getDefaultValue } = useFieldConfig();
+  const defaults = Object.fromEntries(
+    Object.keys(empty).map((name) => [name, getDefaultValue("doctorProfile", name, empty[name])])
+  );
   const formik = useFormik({
-    initialValues: { ...empty, ...initialData },
+    initialValues: { ...defaults, ...initialData },
     enableReinitialize: true,
     validateOnChange: false,
     validateOnBlur: false,
@@ -32,11 +38,12 @@ const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
       await onSubmit(values);
     },
   });
+  const { isVisible: show } = useConfiguredForm("doctorProfile", formik, !initialData);
 
   return (
     <form onSubmit={formik.handleSubmit} noValidate>
       <div className="row g-3">
-        <InputField
+        {show("drName") && <InputField
           column={6}
           label={t("firstName")}
           name="drName"
@@ -46,8 +53,8 @@ const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
           error={formik.errors.drName}
           touched={formik.touched.drName}
           required
-        />
-        <InputField
+        />}
+        {show("drSurname") && <InputField
           column={6}
           label={t("surname")}
           name="drSurname"
@@ -57,8 +64,8 @@ const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
           error={formik.errors.drSurname}
           touched={formik.touched.drSurname}
           required
-        />
-        <InputField
+        />}
+        {show("drMobile") && <InputField
           column={6}
           label={t("mobile")}
           name="drMobile"
@@ -70,8 +77,8 @@ const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
           error={formik.errors.drMobile}
           touched={formik.touched.drMobile}
           required
-        />
-        <InputField
+        />}
+        {show("drEmail") && <InputField
           column={6}
           label={t("email")}
           name="drEmail"
@@ -82,7 +89,7 @@ const DoctorForm = ({ initialData, onSubmit, loading, submitText }) => {
           error={formik.errors.drEmail}
           touched={formik.touched.drEmail}
           required
-        />
+        />}
       </div>
       <div className="d-flex flex-column flex-sm-row gap-2 mt-4">
         <button className="btn btn-brand" disabled={loading || formik.isSubmitting}>

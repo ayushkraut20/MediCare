@@ -10,16 +10,22 @@ import { PATIENT_SEX_OPTIONS } from "./data/patientOptions";
 import usePatientApi from "../../hooks/usePatientApi";
 import useTranslation from "../../hooks/useTranslation";
 import useSnackbar from "../../hooks/useSnackbar";
+import { useFieldConfig } from "../../context/FieldConfigContext";
+import useConfiguredForm from "../../hooks/useConfiguredForm";
 
 const AddPatientForm = ({ onSuccess, onCancel }) => {
   const [dialog, setDialog] = useState(null);
+  const { getDefaultValue, isVisible } = useFieldConfig();
   const { createPatient } = usePatientApi();
   const { t } = useTranslation("patients");
   const { showSnackbar } = useSnackbar();
 
   const handleSubmit = async (values, { resetForm, setSubmitting }) => {
     try {
-      const patient = await createPatient(values);
+      const payload = Object.fromEntries(
+        Object.entries(values).filter(([name]) => isVisible("patientCreate", name))
+      );
+      const patient = await createPatient(payload);
       resetForm();
       showSnackbar(t("patientAdded"));
       onSuccess(patient);
@@ -32,11 +38,11 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
 
   const formik = useFormik({
     initialValues: {
-      givenName: "",
-      familyName: "",
-      sex: "",
-      birthDate: "",
-      mobile: "",
+      givenName: getDefaultValue("patientCreate", "givenName"),
+      familyName: getDefaultValue("patientCreate", "familyName"),
+      sex: getDefaultValue("patientCreate", "sex"),
+      birthDate: getDefaultValue("patientCreate", "birthDate"),
+      mobile: getDefaultValue("patientCreate", "mobile"),
     },
     validationSchema: Yup.object({
       givenName: Yup.string().trim().required(t("givenNameRequired")),
@@ -52,12 +58,13 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
     }),
     onSubmit: handleSubmit,
   });
+  const { isVisible: show } = useConfiguredForm("patientCreate", formik);
 
   return (
     <div>
       <form onSubmit={formik.handleSubmit} noValidate>
         <div className="row g-3">
-          <InputField
+          {show("givenName") && <InputField
             column={6}
             label={t("givenName")}
             name="givenName"
@@ -68,8 +75,8 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
             error={formik.errors.givenName}
             touched={formik.touched.givenName}
             required
-          />
-          <InputField
+          />}
+          {show("familyName") && <InputField
             column={6}
             label={t("familyName")}
             name="familyName"
@@ -80,8 +87,8 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
             error={formik.errors.familyName}
             touched={formik.touched.familyName}
             required
-          />
-          <SelectField
+          />}
+          {show("sex") && <SelectField
             column={6}
             label={t("sex")}
             name="sex"
@@ -95,8 +102,8 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
               value: sex,
               label: t(`sex${sex}`),
             }))}
-          />
-          <DateField
+          />}
+          {show("birthDate") && <DateField
             column={6}
             label={t("birthDate")}
             name="birthDate"
@@ -106,8 +113,8 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
             error={formik.errors.birthDate}
             touched={formik.touched.birthDate}
             required
-          />
-          <InputField
+          />}
+          {show("mobile") && <InputField
             column={6}
             label={t("mobile")}
             name="mobile"
@@ -120,7 +127,7 @@ const AddPatientForm = ({ onSuccess, onCancel }) => {
             error={formik.errors.mobile}
             touched={formik.touched.mobile}
             required
-          />
+          />}
         </div>
 
         <div className="d-flex flex-column flex-sm-row gap-2 mt-3">

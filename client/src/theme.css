@@ -6,6 +6,38 @@
     --ink: #1f3a4d;
 }
 
+.clinical-page .form-label {
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.clinical-page .form-control,
+.clinical-page .form-select {
+    min-height: 42px;
+    border-color: rgba(31, 58, 77, 0.18);
+    border-radius: 9px;
+}
+
+.clinical-page .btn-brand,
+.clinical-page .btn-outline-brand {
+    border-radius: 9px;
+}
+
+.patient-search-results .card-body {
+    padding: 22px 24px;
+}
+
+.patient-search-results .table {
+    margin-bottom: 0;
+}
+
+.clinical-page .card:not(.patient-search-card) {
+    border: 1px solid rgba(59, 143, 181, 0.2);
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(31, 58, 77, 0.05);
+}
+
 body {
     background: var(--offwhite);
     color: var(--ink);
@@ -1502,6 +1534,27 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
     gap: 22px;
 }
 
+.clinical-page {
+    display: grid;
+    gap: 22px;
+}
+
+.page-heading-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.page-customize-button {
+    min-height: 42px;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
 .patient-page-heading {
     display: flex;
     align-items: center;
@@ -1520,6 +1573,71 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
     padding: 10px 15px;
     font-size: 0.82rem;
     font-weight: 650;
+}
+
+.selected-patient-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    color: var(--blue-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.selected-patient-label i {
+    font-size: 0.8rem;
+}
+
+.selected-patient-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid rgba(59, 143, 181, 0.25);
+    border-radius: 16px;
+    background: linear-gradient(110deg, #f0f8fb, #fff 70%);
+    box-shadow: 0 5px 18px rgba(31, 58, 77, 0.05);
+}
+
+.selected-patient-banner-icon {
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: var(--blue-dark);
+    background: var(--blue-soft);
+    font-size: 1.15rem;
+}
+
+.selected-patient-banner h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.selected-patient-banner p {
+    margin: 3px 0 0;
+    color: #647d8b;
+    font-size: 0.78rem;
+}
+
+.selected-patient-status {
+    margin-left: auto;
+    padding: 6px 10px;
+    border: 1px solid rgba(59, 143, 181, 0.2);
+    border-radius: 999px;
+    color: var(--blue-dark);
+    background: #fff;
+    font-size: 0.72rem;
+    font-weight: 650;
+    white-space: nowrap;
 }
 
 .patient-search-card,
@@ -1929,26 +2047,6 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
 }
 
 /* Field customization dialog */
-.app-customize-trigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 12px;
-    border: 1px solid var(--blue);
-    border-radius: 10px;
-    color: var(--blue-dark);
-    background: #fff;
-    font-size: 0.8rem;
-    font-weight: 650;
-    transition: background 160ms ease, box-shadow 160ms ease;
-}
-
-.app-customize-trigger:hover,
-.app-customize-trigger:focus-visible {
-    background: var(--blue-soft);
-    box-shadow: 0 0 0 3px rgba(59, 143, 181, 0.12);
-}
-
 .field-customize-layer {
     position: fixed;
     z-index: 2000;
@@ -2273,14 +2371,25 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
 }
 
 @media (max-width: 575.98px) {
-    .app-customize-trigger {
-        width: 38px;
-        height: 38px;
-        justify-content: center;
-        padding: 0;
+    .page-heading-actions {
+        width: 100%;
     }
 
-    .app-customize-trigger span {
+    .page-heading-actions > * {
+        flex: 1 1 auto;
+    }
+
+    .page-customize-button {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .selected-patient-banner {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .selected-patient-status {
         display: none;
     }
 

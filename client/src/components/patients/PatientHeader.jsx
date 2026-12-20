@@ -10,6 +10,9 @@ const PatientHeader = ({ patient }) => {
       <div className="card-body d-flex align-items-center gap-3 flex-wrap">
         <div className="avatar">{initials}</div>
         <div className="flex-grow-1">
+          <span className="selected-patient-label">
+            <i className="bi bi-check-circle-fill"></i>{t("detailSelectedPatient")}
+          </span>
           <h4 className="mb-1">{patient.givenName} {patient.familyName}</h4>
           <span className="badge text-bg-info me-2">{patient.barcode}</span>
           <span className="badge text-bg-light border">{getPatientSexLabel(patient.sex, t)}</span>

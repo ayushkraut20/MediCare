@@ -34,7 +34,8 @@ test("filters doctors using all entered doctor fields", async () => {
 
   render(<DoctorListPage />);
 
-  expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute("href", "/");
+  expect(screen.getByRole("heading", { name: "Search Doctor" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Customize Fields" })).toBeInTheDocument();
   expect(screen.queryByText("9876543210")).not.toBeInTheDocument();
 
   fireEvent.change(document.querySelector('[name="drName"]'), {

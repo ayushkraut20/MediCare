@@ -1,7 +1,7 @@
 import { useFormik } from "formik";
-import { Link } from "react-router-dom";
 import DateField from "../common/DateField";
 import InputField from "../common/InputField";
+import PageCustomizationButton from "../common/PageCustomizationButton";
 import SelectField from "../common/SelectField";
 import { useFieldConfig } from "../../context/FieldConfigContext";
 import { onlyNumbers, onlyAlphabets } from "../../utils/inputFilters";
@@ -37,9 +37,9 @@ const PatientSearchForm = ({ onSearch, onClear }) => {
   return (
     <form onSubmit={formik.handleSubmit}>
       {noFields && (
-        <div className="alert alert-warning py-2">
-          {t("searchHiddenFieldsBefore")} <Link to="/customize">{t("searchCustomizeLink")}</Link>.
-          {" "}{t("searchHiddenFieldsAfter")}
+        <div className="alert alert-warning py-2 d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span>{t("searchHiddenFieldsBefore")} {t("searchHiddenFieldsAfter")}</span>
+          <PageCustomizationButton />
         </div>
       )}
 

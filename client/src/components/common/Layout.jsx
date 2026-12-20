@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import PageCustomizationContext from "../../context/PageCustomizationContext";
 import useTranslation from "../../hooks/useTranslation";
 import { getCustomizableForms } from "../../utils/customizableForms";
 import FieldCustomizationModal from "./FieldCustomizationModal";
@@ -35,6 +36,7 @@ const Layout = () => {
 
     const closeSidebar = () => setSidebarOpen(false);
     const closeCustomization = useCallback(() => setCustomizationOpen(false), []);
+    const openCustomization = useCallback(() => setCustomizationOpen(true), []);
     const customizableForms = getCustomizableForms(location.pathname);
 
     return (
@@ -59,14 +61,6 @@ const Layout = () => {
                     </div>
 
                     <div className="app-header-actions">
-                        <button
-                            type="button"
-                            className="app-customize-trigger"
-                            onClick={() => setCustomizationOpen(true)}
-                        >
-                            <i className="bi bi-sliders"></i>
-                            <span>{tCommon("customizeFields")}</span>
-                        </button>
                         <NavLink
                             className={({ isActive }) => `app-home-link${isActive ? " active" : ""}`}
                             to="/"
@@ -99,11 +93,6 @@ const Layout = () => {
                                     </div>
                                 </li>
                                 <li><hr className="dropdown-divider" /></li>
-                                <li>
-                                    <Link className="dropdown-item" to="/customize">
-                                        <i className="bi bi-sliders me-2"></i>{tCommon("customizeFields")}
-                                    </Link>
-                                </li>
                                 <li>
                                     <button className="dropdown-item text-danger" onClick={handleLogout}>
                                         <i className="bi bi-box-arrow-right me-2"></i>{tCommon("logout")}
@@ -142,14 +131,6 @@ const Layout = () => {
                     </nav>
 
                     <div className="app-sidebar-bottom">
-                        <NavLink
-                            to="/customize"
-                            className={({ isActive }) => `app-sidebar-link${isActive ? " active" : ""}`}
-                            onClick={closeSidebar}
-                        >
-                            <i className="bi bi-sliders"></i>
-                            <span>{tCommon("customizeFields")}</span>
-                        </NavLink>
                         <div className="app-sidebar-note">
                             <i className="bi bi-heart-pulse-fill"></i>
                             <span>Care, organized.</span>
@@ -159,7 +140,9 @@ const Layout = () => {
 
                 <main className="app-main">
                     <div className="app-page-container fade-in">
-                        <Outlet />
+                        <PageCustomizationContext.Provider value={openCustomization}>
+                            <Outlet />
+                        </PageCustomizationContext.Provider>
                     </div>
                 </main>
             </div>

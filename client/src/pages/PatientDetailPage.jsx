@@ -5,6 +5,7 @@ import PatientHeader from "../components/patients/PatientHeader";
 import MedicationForm from "../components/patients/MedicationForm";
 import MedicationList from "../components/patients/MedicationList";
 import BackButton from "../components/common/BackButton";
+import PageCustomizationButton from "../components/common/PageCustomizationButton";
 import AppModal from "../components/common/AppModal";
 import InputField from "../components/common/InputField";
 import SelectField from "../components/common/SelectField";
@@ -136,6 +137,7 @@ const PatientDetailPage = () => {
         <BackButton to="/patients">{t("detailBackToSearch")}</BackButton>
 
         <div className="d-flex flex-wrap gap-2">
+          <PageCustomizationButton />
           <button className="btn btn-outline-brand btn-sm" onClick={() => setTab("doctors")}>
             <i className="bi bi-person-plus me-1"></i>{t("detailEmergencyDoctor")}
           </button>

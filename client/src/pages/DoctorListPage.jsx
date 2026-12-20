@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import DoctorSearchForm from "../components/doctors/DoctorSearchForm";
-import BackButton from "../components/common/BackButton";
+import PageCustomizationButton from "../components/common/PageCustomizationButton";
 import AppModal from "../components/common/AppModal";
 import useDoctorApi from "../hooks/useDoctorApi";
 import useTranslation from "../hooks/useTranslation";
@@ -63,26 +63,36 @@ const DoctorListPage = () => {
   };
 
   return (
-    <div>
-      <div className="mb-3">
-        <BackButton to="/">{t("listBackHome")}</BackButton>
-      </div>
+    <div className="clinical-page">
+      <section className="patient-page-heading">
+        <div>
+          <span className="page-eyebrow"><i className="bi bi-heart-pulse"></i>{t("listTitle")}</span>
+          <h1>{t("listTitle")}</h1>
+          <p>{t("listDescription")}</p>
+        </div>
+        <div className="page-heading-actions">
+          <PageCustomizationButton />
+          <Link to="/doctors/add" className="btn btn-brand patient-add-button">
+            <i className="bi bi-person-plus me-2"></i>{t("listAdd")}
+          </Link>
+        </div>
+      </section>
 
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <h3 className="mb-0">{t("listTitle")}</h3>
-        <Link to="/doctors/add" className="btn btn-outline-brand">
-          <i className="bi bi-person-plus me-1"></i>{t("listAdd")}
-        </Link>
-      </div>
-
-      <div className="card mb-4">
-        <div className="card-body">
+      <section className="patient-search-card">
+        <div className="patient-search-card-heading">
+          <span className="patient-search-card-icon"><i className="bi bi-search"></i></span>
+          <div>
+            <h2>{t("listSearchPanelTitle")}</h2>
+            <p>{t("listSearchPanelDescription")}</p>
+          </div>
+        </div>
+        <div className="patient-search-form">
           <DoctorSearchForm
             onSearch={handleSearch}
             onClear={handleClear}
           />
         </div>
-      </div>
+      </section>
 
       {loadError && <div className="alert alert-danger">{loadError}</div>}
 
@@ -93,7 +103,7 @@ const DoctorListPage = () => {
       )}
 
       {searched && !loading && (
-        <div className="card fade-in">
+        <div className="patient-search-results fade-in">
           {filtered.length === 0 ? (
             <div className="card-body text-center text-muted py-4">{t("listNoResults")}</div>
           ) : (

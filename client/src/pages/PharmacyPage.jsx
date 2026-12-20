@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 import AppModal from "../components/common/AppModal";
+import PageCustomizationButton from "../components/common/PageCustomizationButton";
 import InputField from "../components/common/InputField";
 import usePatientApi from "../hooks/usePatientApi";
 import usePharmacyApi from "../hooks/usePharmacyApi";
@@ -170,14 +171,39 @@ const PharmacyPage = () => {
   };
 
   return (
-    <div className="pharmacy-page">
-      <div className="mb-4 pharmacy-no-print">
-        <h3 className="mb-1">{t("pageTitle")}</h3>
-        <p className="text-muted mb-0">{t("pageDescription")}</p>
-      </div>
+    <div className="pharmacy-page clinical-page">
+      <section className="patient-page-heading pharmacy-no-print">
+        <div>
+          <span className="page-eyebrow"><i className="bi bi-capsule"></i>{t("workspaceLabel")}</span>
+          <h1>{t("pageTitle")}</h1>
+          <p>{t("pageDescription")}</p>
+        </div>
+        <div className="page-heading-actions">
+          <PageCustomizationButton />
+        </div>
+      </section>
 
-      <section className="card mb-4 pharmacy-no-print" aria-label={t("searchTitle")}>
-        <div className="card-body">
+      {patient && (
+        <section className="selected-patient-banner pharmacy-no-print" aria-label={t("selectedPatientLabel")}>
+          <span className="selected-patient-banner-icon"><i className="bi bi-person-check-fill"></i></span>
+          <div className="flex-grow-1">
+            <span className="selected-patient-label"><i className="bi bi-check-circle-fill"></i>{t("selectedPatientLabel")}</span>
+            <h2>{patient.givenName} {patient.familyName}</h2>
+            <p>{t("selectedPatientDetails", { barcode: patient.barcode, mobile: patient.mobile })}</p>
+          </div>
+          <span className="selected-patient-status">{t("selectedPatientStatus")}</span>
+        </section>
+      )}
+
+      <section className="patient-search-card pharmacy-no-print" aria-label={t("searchTitle")}>
+        <div className="patient-search-card-heading">
+          <span className="patient-search-card-icon"><i className="bi bi-person-search"></i></span>
+          <div>
+            <h2>{t("searchTitle")}</h2>
+            <p>{t("searchDescription")}</p>
+          </div>
+        </div>
+        <div className="patient-search-form">
           <form className="row g-3 align-items-end" onSubmit={searchFormik.handleSubmit}>
             {showSearchField("givenName") && <InputField
               column={4}
@@ -261,9 +287,12 @@ const PharmacyPage = () => {
           <form className="col-lg-7" onSubmit={billingFormik.handleSubmit}>
             <section className="card h-100">
               <div className="card-body">
-                <div className="mb-3">
-                  <h5 className="mb-1">{patient.givenName} {patient.familyName}</h5>
-                  <span className="text-muted">{patient.barcode} · {patient.mobile}</span>
+                <div className="patient-search-card-heading px-0 pt-0 mb-3">
+                  <span className="patient-search-card-icon"><i className="bi bi-capsule-pill"></i></span>
+                  <div>
+                    <h2>{t("recordsPrescribedMedications")}</h2>
+                    <p>{t("recordsPrescribedFor", { name: `${patient.givenName} ${patient.familyName}` })}</p>
+                  </div>
                 </div>
                 {loadingPatientData ? (
                   <div className="text-center py-4"><div className="spinner-border text-primary" role="status" aria-label={t("recordsLoading")} /></div>
@@ -271,7 +300,6 @@ const PharmacyPage = () => {
                   <p className="text-muted mb-0">{t("recordsNoMedications")}</p>
                 ) : (
                   <div>
-                    <h6 className="mb-3">{t("recordsPrescribedMedications")}</h6>
                     <div className="d-flex flex-column gap-2">
                       {medications.map((medication) => {
                         const medicationId = String(medication._id);

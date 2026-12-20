@@ -21,7 +21,15 @@ jest.mock("react-router-dom", () => {
   return {
     Link: renderLink,
     NavLink: renderLink,
-    Outlet: () => <h1>Overview</h1>,
+    Outlet: () => {
+      const PageCustomizationButton = jest.requireActual("./PageCustomizationButton").default;
+      return (
+        <>
+          <h1>Overview</h1>
+          <PageCustomizationButton />
+        </>
+      );
+    },
     useLocation: () => ({ pathname: "/" }),
     useNavigate: () => jest.fn(),
   };
@@ -39,11 +47,13 @@ test("provides a home link and a navigable hospital domain sidebar", () => {
   expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
   expect(screen.getByRole("navigation", { name: "Hospital domains" })).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /patients/i })).toHaveAttribute("href", "/patients");
+  expect(screen.queryByRole("link", { name: /customize fields/i })).not.toBeInTheDocument();
 
   const menuToggle = screen.getByRole("button", { name: "Toggle navigation" });
   fireEvent.click(menuToggle);
   expect(menuToggle).toHaveAttribute("aria-expanded", "true");
 
+  expect(screen.getAllByRole("button", { name: "Customize Fields" })).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: /Customize Fields/ }));
   expect(screen.getByRole("dialog", { name: "Field settings" })).toBeInTheDocument();
 });

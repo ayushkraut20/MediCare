@@ -68,6 +68,9 @@ test("generates an INR bill from selected patient medications", async () => {
     expect(searchPharmacyPatients).toHaveBeenCalledWith({ givenName: "Alex" });
   });
   fireEvent.click(await screen.findByRole("button", { name: /Alex Doe/ }));
+  expect(screen.getByRole("region", { name: "Selected patient" })).toHaveTextContent(
+    /Selected patient.*Alex Doe.*PAT001.*9876543210.*Active billing patient/
+  );
 
   fireEvent.click(await screen.findByLabelText("Paracetamol"));
   fireEvent.change(screen.getByLabelText("Quantity"), { target: { value: "2" } });

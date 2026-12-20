@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useFormik } from "formik";
 import { Link } from "react-router-dom";
 import AppModal from "../components/common/AppModal";
+import PageCustomizationButton from "../components/common/PageCustomizationButton";
 import InputField from "../components/common/InputField";
 import SelectField from "../components/common/SelectField";
 import {
@@ -87,19 +88,29 @@ const WardPage = () => {
   };
 
   return (
-    <div>
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div className="clinical-page">
+      <section className="patient-page-heading">
         <div>
-          <h3 className="mb-1">{t("pageTitle")}</h3>
-          <p className="text-muted mb-0">{t("pageDescription")}</p>
+          <span className="page-eyebrow"><i className="bi bi-hospital"></i>{t("pageWorkspaceLabel")}</span>
+          <h1>{t("pageTitle")}</h1>
+          <p>{t("pageDescription")}</p>
         </div>
-      </div>
+        <div className="page-heading-actions">
+          <PageCustomizationButton />
+        </div>
+      </section>
 
       {error && <div className="alert alert-danger" role="alert">{error}</div>}
 
-      <section className="card mb-4" aria-label={t("pageCreateTitle")}>
-        <div className="card-body">
-          <h5 className="mb-3">{t("pageCreateTitle")}</h5>
+      <section className="patient-search-card" aria-label={t("pageCreateTitle")}>
+        <div className="patient-search-card-heading">
+          <span className="patient-search-card-icon"><i className="bi bi-building-add"></i></span>
+          <div>
+            <h2>{t("pageCreateTitle")}</h2>
+            <p>{t("pageCreateDescription")}</p>
+          </div>
+        </div>
+        <div className="patient-search-form">
           <form onSubmit={formik.handleSubmit}>
             <div className="row g-3 align-items-end">
               {show("name") && <InputField

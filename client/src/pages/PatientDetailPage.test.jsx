@@ -58,6 +58,7 @@ test("assigns multiple doctors to a patient and allows removing one", async () =
   });
 
   render(<PatientDetailPage />);
+  expect(await screen.findByText("Selected patient")).toBeInTheDocument();
   fireEvent.click(await screen.findByRole("button", { name: /Doctors/ }));
   const emergencyCheckbox = screen.getByRole("checkbox", {
     name: "Emergency case — assign a doctor immediately",

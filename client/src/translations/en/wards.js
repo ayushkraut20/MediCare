@@ -1,7 +1,9 @@
 const translations = {
   "pageTitle": "Wards & Beds",
   "pageDescription": "Manage ward capacity and view current patient locations.",
+  "pageWorkspaceLabel": "Inpatient care",
   "pageCreateTitle": "Create a ward",
+  "pageCreateDescription": "Set up ward details and bed capacity for admissions.",
   "name": "Ward name",
   "type": "Ward type",
   "floor": "Floor / location",

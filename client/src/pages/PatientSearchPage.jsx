@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import PatientSearchForm from "../components/patients/PatientSearchForm";
 import PatientList from "../components/patients/PatientList";
 import Pagination from "../components/common/Pagination";
+import PageCustomizationButton from "../components/common/PageCustomizationButton";
 import usePatientApi from "../hooks/usePatientApi";
 import useTranslation from "../hooks/useTranslation";
 import useSnackbar from "../hooks/useSnackbar";
@@ -69,9 +70,12 @@ const PatientSearchPage = () => {
           <h1>{t("searchPageTitle")}</h1>
           <p>{t("searchPageDescription")}</p>
         </div>
-        <Link to="/patients/add" className="btn btn-brand patient-add-button">
-          <i className="bi bi-person-plus me-2"></i>{t("searchAddPatient")}
-        </Link>
+        <div className="page-heading-actions">
+          <PageCustomizationButton />
+          <Link to="/patients/add" className="btn btn-brand patient-add-button">
+            <i className="bi bi-person-plus me-2"></i>{t("searchAddPatient")}
+          </Link>
+        </div>
       </section>
 
       <section className="patient-search-card">

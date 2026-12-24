@@ -94,9 +94,19 @@ const ChatbotPage = () => {
                 </span>
                 <p>{message.content}</p>
                 {message.role === "assistant" && (
-                  <small className="chatbot-source-note">
-                    {message.sources?.length ? t("sourceCount", { count: message.sources.length }) : t("noSources")}
-                  </small>
+                  message.sources?.length ? (
+                    <div className="chatbot-source-list">
+                      <span>{t("sourcesLabel")}</span>
+                      <ul>
+                        {message.sources.map((source) => (
+                          <li key={`${source.id}-${source.title}-${source.page || ""}`}>
+                            <strong>[{source.id}]</strong> {source.title}
+                            {source.page ? `, ${t("sourcePage", { page: source.page })}` : ""}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : <small className="chatbot-source-note">{t("noSources")}</small>
                 )}
               </div>
             </article>

@@ -1664,6 +1664,28 @@ input[type="date"].date-empty:focus::-webkit-datetime-edit {
     font-size: 0.66rem;
 }
 
+.chatbot-source-list {
+    margin-top: 10px;
+    color: #647d8b;
+    font-size: 0.68rem;
+}
+
+.chatbot-source-list > span {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--blue-dark);
+    font-weight: 700;
+}
+
+.chatbot-source-list ul {
+    margin: 0;
+    padding-left: 17px;
+}
+
+.chatbot-source-list li + li {
+    margin-top: 2px;
+}
+
 .chatbot-loading {
     display: flex;
     align-items: center;

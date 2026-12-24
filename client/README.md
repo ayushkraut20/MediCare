@@ -101,13 +101,15 @@ Keep visible text and validation messages in `src/translations/en`, organized by
 
 Use `useSnackbar()` to show translated success messages after completed actions. Feature API failures automatically appear as warning snackbars using the server message or the feature hook's fallback.
 
-## MediCare Assistant (initial release)
+## MediCare Assistant and medical-document RAG
 
-The authenticated **AI Assistant** page supports general healthcare education questions through `POST /api/chat`. The Express route uses the existing JWT `protect` middleware. The server calls OpenAI using `OPENAI_API_KEY` and `OPENAI_MODEL` (defaults to `gpt-4.1-mini`); the key must remain server-side and must never use a `REACT_APP_` variable. Set these values in the server environment.
+The authenticated **AI Assistant** page supports general healthcare education questions through `POST /api/chat`. The Express route uses the existing JWT `protect` middleware. The server embeds approved medical documents using `text-embedding-3-small`, stores chunks and vectors in MongoDB, retrieves the closest passages, and asks OpenAI to answer only from those excerpts. The UI displays the returned source document and PDF page citations. Responses use `OPENAI_MODEL` (defaults to `gpt-4.1-mini`); all OpenAI keys remain server-side and must never use a `REACT_APP_` variable.
 
-This release is deliberately not connected to patient, appointment, prescription, or laboratory records. It rejects some obvious patient-specific patterns and requires an explicit UI confirmation, but these filters cannot guarantee that all identifying information is caught: do not enter any patient-identifiable or private health information. Patient tools must remain disabled until doctor roles, doctor-to-patient assignment authorization, audit logging, and organizational approval of the AI provider's patient-data processing are implemented. The current app has no lab-report model or approved clinical-document collection, so no RAG sources are available or cited. The assistant is informational only and must not diagnose or prescribe.
+To index sources, place approved **non-PHI** `.pdf`, `.md`, or `.txt` files in `server/knowledge-base/`, set `OPENAI_API_KEY` and `MONGO_URL` in the server environment, then run `cd server && npm run knowledge:ingest -- --confirm-approved-non-phi`. Ingestion extracts text, chunks it, requests embeddings, and stores the vectors in MongoDB. PDF files are limited to 20 MB and 300 pages. Source files are excluded from Git. The first implementation uses app-side cosine similarity and is limited to 5,000 chunks; use a MongoDB vector-search deployment for larger corpora.
 
-Run backend validation tests with `cd server && npm test`. Frontend component tests use `cd client && npm test -- --watchAll=false`.
+Patient, appointment, prescription, and laboratory data tools are deliberately not connected. Doctor roles, doctor-to-patient authorization, and patient-data audit logging must be implemented before enabling patient tools; the app currently has no lab-report model. The ingestion confirmation does not replace checking source licenses, approval, and provider data-processing terms. Safety filters do not guarantee that all private information is detected, so never enter patient-identifiable or private health information. The assistant is informational only and must not diagnose or prescribe.
+
+Run backend tests with `cd server && npm test`. Frontend component tests use `cd client && npm test -- --watchAll=false`.
 
 ```js
 // api/userApi.js

@@ -12,8 +12,8 @@ beforeEach(() => {
 
 test("requires privacy confirmation before submitting a general question", async () => {
   askChatbot.mockResolvedValue({
-    answer: "Blood pressure measures the force of blood against artery walls.",
-    sources: [],
+    answer: "Blood pressure measures the force of blood against artery walls [S1].",
+    sources: [{ id: "S1", title: "Clinical basics", page: 3 }],
   });
   render(<ChatbotPage />);
 
@@ -32,8 +32,9 @@ test("requires privacy confirmation before submitting a general question", async
   await waitFor(() => {
     expect(askChatbot).toHaveBeenCalledWith("What does blood pressure measure?", true);
   });
-  expect(await screen.findByText("Blood pressure measures the force of blood against artery walls."))
+  expect(await screen.findByText("Blood pressure measures the force of blood against artery walls [S1]."))
     .toBeInTheDocument();
+  expect(screen.getByText(/Clinical basics, page 3/)).toBeInTheDocument();
 });
 
 test("displays patient-data rejection from the API", async () => {

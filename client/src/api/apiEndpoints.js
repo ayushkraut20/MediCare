@@ -2,6 +2,7 @@ export const REGISTER_API = "/auth/register";
 export const LOGIN_API = "/auth/login";
 export const FORGOT_PASSWORD_API = "/auth/forgot-password";
 export const RESET_PASSWORD_API = "/auth/reset-password";
+export const CHAT_API = "/chat";
 
 export const GET_USERS_API = "/users";
 

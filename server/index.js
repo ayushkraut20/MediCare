@@ -9,6 +9,7 @@ import authRoute from "./routes/authRoute.js";
 import wardRoute from "./routes/wardRoute.js";
 import appointmentRoute from "./routes/appointmentRoute.js";
 import pharmacyRoute from "./routes/pharmacyRoute.js";
+import chatbotRoute from "./routes/chatbotRoute.js";
 import { protect } from "./middleware/authMiddleware.js";
 
 dotenv.config();
@@ -42,6 +43,7 @@ app.use("/api", protect, patientRoute);   // login shivay patient APIs chalnar n
 app.use("/api", protect, wardRoute);
 app.use("/api", protect, appointmentRoute);
 app.use("/api", protect, pharmacyRoute);
+app.use("/api", protect, chatbotRoute);
 app.use("/api/doctor", doctorRoute)
 
 

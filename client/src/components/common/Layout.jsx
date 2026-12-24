@@ -32,6 +32,7 @@ const Layout = () => {
         { to: "/doctors", label: tHome("doctors"), icon: "bi-heart-pulse" },
         { to: "/wards", label: tHome("wardsAndBeds"), icon: "bi-hospital" },
         { to: "/pharmacy", label: tHome("pharmacy"), icon: "bi-capsule" },
+        { to: "/assistant", label: tHome("aiAssistant"), icon: "bi-stars" },
     ];
 
     const closeSidebar = () => setSidebarOpen(false);

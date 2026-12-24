@@ -18,6 +18,9 @@ const translations = {
   pharmacy: "Pharmacy",
   pharmacyDescription: "Create and print patient medicine bills",
   openPharmacy: "Open pharmacy",
+  aiAssistant: "AI Assistant",
+  assistantDescription: "Ask general healthcare education questions without accessing patient records.",
+  openAssistant: "Open assistant",
 };
 
 export default translations;

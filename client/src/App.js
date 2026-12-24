@@ -20,6 +20,7 @@ import AddDoctorPage from "./pages/AddDoctorPage";
 import EditDoctorPage from "./pages/EditDoctorPage";
 import WardPage from "./pages/WardPage";
 import PharmacyPage from "./pages/PharmacyPage";
+import ChatbotPage from "./pages/ChatbotPage";
 
 const NotFound = () => {
   const { t } = useTranslation("common");
@@ -50,6 +51,7 @@ const App = () => {
             <Route path="patients/:id" element={<PatientDetailPage />} />
             <Route path="wards" element={<WardPage />} />
             <Route path="pharmacy" element={<PharmacyPage />} />
+            <Route path="assistant" element={<ChatbotPage />} />
 
             {/* NEW: doctor routes */}
             <Route path="doctors" element={<DoctorListPage />} />

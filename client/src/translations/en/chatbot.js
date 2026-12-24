@@ -1,0 +1,25 @@
+const translations = {
+  workspaceLabel: "General health education",
+  pageTitle: "MediCare Assistant",
+  pageDescription: "Ask general healthcare education questions in a focused chat.",
+  conversationLabel: "Chat conversation",
+  privacyTitle: "Keep patient information out of chat",
+  privacyDescription: "Messages are sent to the configured AI provider. Do not enter patient names, IDs, contact details, records, or personal health information. Safety filters catch only some obvious cases and are not a guarantee. This assistant is not connected to hospital records.",
+  privacyConfirmation: "I confirm this message contains no patient-identifying or private health information.",
+  welcome: "Hello! I can help with general healthcare education. I cannot look up patient records, offer personal medical advice, diagnose conditions, or prescribe treatment.",
+  assistantLabel: "MediCare Assistant",
+  youLabel: "You",
+  noSources: "No hospital documents are connected; this response has no document citations.",
+  sourceCount: "{{count}} source(s)",
+  examplesLabel: "Try a general question",
+  inputLabel: "Your question",
+  inputPlaceholder: "Ask a general, non-personal healthcare question...",
+  send: "Send",
+  sending: "Sending",
+  thinking: "Preparing a response...",
+  clearChat: "Clear chat",
+  medicalDisclaimer: "For education only—not diagnosis or treatment advice.",
+  requestFailed: "The assistant could not answer right now. Please try again.",
+};
+
+export default translations;

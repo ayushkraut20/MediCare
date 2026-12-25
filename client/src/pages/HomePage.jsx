@@ -38,6 +38,13 @@ const HomePage = () => {
       to: "/pharmacy",
       action: t("openPharmacy"),
     },
+    {
+      title: t("aiAssistant"),
+      description: t("assistantDescription"),
+      icon: "bi-stars",
+      to: "/assistant",
+      action: t("openAssistant"),
+    },
   ];
 
   return (

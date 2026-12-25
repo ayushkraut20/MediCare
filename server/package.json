@@ -8,7 +8,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "nodemon index.js"
+    "dev": "nodemon index.js",
+    "test": "node --test",
+    "knowledge:ingest": "node scripts/ingestKnowledgeBase.js"
   },
   "dependencies": {
     "@getbrevo/brevo": "^6.2.0",
@@ -18,7 +20,9 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.2"
+    "mongoose": "^9.13.2",
+    "openai": "^7.82.1",
+    "pdf-parse": "^1.1.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"

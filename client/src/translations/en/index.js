@@ -1,5 +1,6 @@
 import appointments from "./appointments";
 import auth from "./auth";
+import chatbot from "./chatbot";
 import common from "./common";
 import customize from "./customize";
 import doctors from "./doctors";
@@ -12,6 +13,7 @@ import wards from "./wards";
 const englishTranslations = {
   appointments,
   auth,
+  chatbot,
   common,
   customize,
   doctors,

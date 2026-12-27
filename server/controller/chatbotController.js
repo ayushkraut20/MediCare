@@ -1,12 +1,13 @@
 import OpenAI from "openai";
 import {
   isOpenAIConfigured,
-  MAX_CHAT_PATIENT_RESULTS,
+  MAX_CHAT_LIST_RESULTS,
   validateChatRequest,
 } from "../services/chatbotService.js";
 import Admission from "../model/admissionModel.js";
 import Doctor from "../model/doctorModel.js";
 import Patient from "../model/patientModel.js";
+import PharmacyBill from "../model/pharmacyBillModel.js";
 import Ward from "../model/wardModel.js";
 import {
   formatKnowledgeContext,
@@ -26,12 +27,27 @@ const instructions = [
   "Keep answers concise, careful, and clear about uncertainty.",
 ].join(" ");
 
+const summarizeWardBeds = (ward, occupiedBedIds) => {
+  const occupiedBeds = ward.beds.filter((bed) =>
+    occupiedBedIds.has(`${ward._id}:${bed._id}`)
+  ).length;
+  return {
+    name: ward.name,
+    wardType: ward.wardType,
+    floor: ward.floor,
+    totalBeds: ward.beds.length,
+    occupiedBeds,
+    availableBeds: ward.beds.length - occupiedBeds,
+  };
+};
+
 export const askChatbot = async (req, res) => {
   const validation = validateChatRequest(req.body || {});
   if (!validation.valid) {
     return res.status(400).json({ message: validation.message });
   }
 
+  // Structured hospital queries use limited database fields and bypass the LLM.
   if (validation.intent === "hospital_patient_count") {
     try {
       const [registeredPatients, admittedPatients] = await Promise.all([
@@ -64,7 +80,7 @@ export const askChatbot = async (req, res) => {
       const [patients, total] = await Promise.all([
         Patient.find({}, "barcode givenName familyName")
           .sort({ createdAt: -1 })
-          .limit(MAX_CHAT_PATIENT_RESULTS)
+          .limit(MAX_CHAT_LIST_RESULTS)
           .lean(),
         Patient.countDocuments(),
       ]);
@@ -110,6 +126,119 @@ export const askChatbot = async (req, res) => {
     }
   }
 
+  if (validation.intent === "hospital_doctor_list") {
+    try {
+      const [doctors, total] = await Promise.all([
+        Doctor.find({}, "drName drSurname")
+          .sort({ drName: 1, drSurname: 1 })
+          .limit(MAX_CHAT_LIST_RESULTS)
+          .lean(),
+        Doctor.countDocuments(),
+      ]);
+      const records = doctors.map(({ drName, drSurname }) => ({
+        label: [drName, drSurname].filter(Boolean).join(" ") || "Name not provided",
+      }));
+      const answer = total === 0
+        ? "There are no doctors in the hospital directory."
+        : `Showing ${doctors.length} of ${total} doctors:`;
+
+      return res.status(200).json({
+        answer,
+        records,
+        sources: [{ id: "DB1", title: "Live doctor directory" }],
+        informationalOnly: true,
+      });
+    } catch (error) {
+      console.error("Hospital doctor list request failed", {
+        accountId: String(req.user?._id || ""),
+        errorName: error.name || "Error",
+      });
+      return res.status(503).json({
+        message: "The doctor directory is temporarily unavailable. Please try again.",
+      });
+    }
+  }
+
+  if (validation.intent === "hospital_ward_list") {
+    try {
+      const [wards, total, activeAdmissions] = await Promise.all([
+        Ward.find({}, "name wardType floor beds")
+          .sort({ name: 1 })
+          .limit(MAX_CHAT_LIST_RESULTS)
+          .lean(),
+        Ward.countDocuments(),
+        Admission.find({ dischargedAt: null }, "wardId bedId").lean(),
+      ]);
+      const occupiedBedIds = new Set(
+        activeAdmissions.map(({ wardId, bedId }) => `${wardId}:${bedId}`)
+      );
+      const records = wards.map((ward) => {
+        const summary = summarizeWardBeds(ward, occupiedBedIds);
+        return {
+          label: summary.name,
+          details: `${summary.wardType}, floor ${summary.floor}; ${summary.availableBeds} of ${summary.totalBeds} beds available`,
+        };
+      });
+      const answer = total === 0
+        ? "There are no wards in the hospital directory."
+        : `Showing ${wards.length} of ${total} wards:`;
+
+      return res.status(200).json({
+        answer,
+        records,
+        sources: [{ id: "DB1", title: "Live ward and bed availability" }],
+        informationalOnly: true,
+      });
+    } catch (error) {
+      console.error("Hospital ward list request failed", {
+        accountId: String(req.user?._id || ""),
+        errorName: error.name || "Error",
+      });
+      return res.status(503).json({
+        message: "The ward directory is temporarily unavailable. Please try again.",
+      });
+    }
+  }
+
+  if (validation.intent === "pharmacy_inventory") {
+    return res.status(200).json({
+      answer: "This app does not track pharmacy stock or inventory. Its medication records are patient-specific and are not shown in chat.",
+      sources: [],
+      informationalOnly: true,
+    });
+  }
+
+  if (validation.intent === "pharmacy_summary") {
+    try {
+      const [summary] = await PharmacyBill.aggregate([
+        {
+          $group: {
+            _id: null,
+            billCount: { $sum: 1 },
+            totalPaise: { $sum: "$totalPaise" },
+          },
+        },
+      ]);
+      const answer = summary
+        ? `The pharmacy has ${summary.billCount} bills totaling INR ${(summary.totalPaise / 100).toFixed(2)}.`
+        : "There are no pharmacy bills recorded.";
+
+      return res.status(200).json({
+        answer,
+        sources: [{ id: "DB1", title: "Pharmacy billing summary" }],
+        informationalOnly: true,
+      });
+    } catch (error) {
+      console.error("Pharmacy summary request failed", {
+        accountId: String(req.user?._id || ""),
+        errorName: error.name || "Error",
+      });
+      return res.status(503).json({
+        message: "The pharmacy summary is temporarily unavailable. Please try again.",
+      });
+    }
+  }
+
   if (validation.intent === "hospital_ward_availability") {
     try {
       const [wards, activeAdmissions] = await Promise.all([
@@ -120,14 +249,7 @@ export const askChatbot = async (req, res) => {
         activeAdmissions.map(({ wardId, bedId }) => `${wardId}:${bedId}`)
       );
       const availableWards = wards
-        .map((ward) => ({
-          name: ward.name,
-          wardType: ward.wardType,
-          floor: ward.floor,
-          availableBeds: ward.beds.filter(
-            (bed) => !occupiedBeds.has(`${ward._id}:${bed._id}`)
-          ).length,
-        }))
+        .map((ward) => summarizeWardBeds(ward, occupiedBeds))
         .filter((ward) => ward.availableBeds > 0);
       const totalAvailableBeds = availableWards.reduce(
         (total, ward) => total + ward.availableBeds,
@@ -175,6 +297,7 @@ export const askChatbot = async (req, res) => {
     }
 
     const { context, sources } = formatKnowledgeContext(chunks);
+    // RAG generation: the LLM only receives the question and approved document excerpts.
     const response = await client.responses.create({
       model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
       instructions,

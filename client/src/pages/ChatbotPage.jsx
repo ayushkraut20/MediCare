@@ -6,6 +6,10 @@ const EXAMPLE_QUESTIONS = [
   "What does blood pressure measure?",
   "Why is hand hygiene important in hospitals?",
   "What is the difference between a virus and a bacterium?",
+  "Show me patients",
+  "Show me doctors",
+  "Show me wards",
+  "Show pharmacy summary",
   "How many patients are in this hospital?",
 ];
 
@@ -45,6 +49,7 @@ const ChatbotPage = () => {
           content: result.answer,
           sources: result.sources || [],
           patients: result.patients || [],
+          records: result.records || [],
         },
       ]);
     } catch (requestError) {
@@ -105,6 +110,16 @@ const ChatbotPage = () => {
                       <li key={patient.barcode}>
                         <strong>{patient.givenName} {patient.familyName}</strong>
                         <span> ({patient.barcode})</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {message.records?.length > 0 && (
+                  <ul className="chatbot-record-list">
+                    {message.records.map((record, recordIndex) => (
+                      <li key={`${record.label}-${recordIndex}`}>
+                        <strong>{record.label}</strong>
+                        {record.details && <span> — {record.details}</span>}
                       </li>
                     ))}
                   </ul>

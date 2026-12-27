@@ -50,6 +50,7 @@ app.use("/api", protect, patientRoute);   // login shivay patient APIs chalnar n
 app.use("/api", protect, wardRoute);
 app.use("/api", protect, appointmentRoute);
 app.use("/api", protect, pharmacyRoute);
+// Chatbot lookups require login; this app currently has no role-specific permission model.
 app.use("/api", protect, chatbotRoute);
 app.use("/api/doctor", doctorRoute)
 

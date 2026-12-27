@@ -40,7 +40,12 @@ const ChatbotPage = () => {
       const result = await askChatbot(submittedQuestion, true);
       setMessages((previous) => [
         ...previous,
-        { role: "assistant", content: result.answer, sources: result.sources || [] },
+        {
+          role: "assistant",
+          content: result.answer,
+          sources: result.sources || [],
+          patients: result.patients || [],
+        },
       ]);
     } catch (requestError) {
       setError(requestError.response?.data?.message || t("requestFailed"));
@@ -94,6 +99,16 @@ const ChatbotPage = () => {
                   {message.role === "assistant" ? t("assistantLabel") : t("youLabel")}
                 </span>
                 <p>{message.content}</p>
+                {message.patients?.length > 0 && (
+                  <ul className="chatbot-patient-list">
+                    {message.patients.map((patient) => (
+                      <li key={patient.barcode}>
+                        <strong>{patient.givenName} {patient.familyName}</strong>
+                        <span> ({patient.barcode})</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {message.role === "assistant" && (
                   message.sources?.length ? (
                     <div className="chatbot-source-list">

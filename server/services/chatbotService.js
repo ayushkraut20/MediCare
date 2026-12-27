@@ -80,6 +80,10 @@ const classifyHospitalQuestion = (question) => {
   return null;
 };
 
+const isPatientListRequest = (question) =>
+  /\bpat?ients?\s+(?:list|records?)\b/i.test(question) ||
+  /\b(?:list|show|give|display|provide|fetch|retrieve)\b.{0,40}\bpat?ients?\b/i.test(question);
+
 export const validateChatRequest = ({ question, privacyConfirmed }) => {
   if (typeof question !== "string" || !question.trim()) {
     return { valid: false, message: "Enter a question to continue." };
@@ -99,6 +103,12 @@ export const validateChatRequest = ({ question, privacyConfirmed }) => {
   const intent = classifyHospitalQuestion(question);
   if (intent) {
     return { valid: true, question: question.trim(), intent };
+  }
+  if (isPatientListRequest(question)) {
+    return {
+      valid: false,
+      message: "Patient records aren't available in chat. Authorized staff can view them in the Patients section.",
+    };
   }
   if (patientSpecificContext.some((pattern) => pattern.test(question))) {
     return {

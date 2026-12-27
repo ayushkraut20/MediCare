@@ -34,6 +34,20 @@ test("rejects patient-specific questions before contacting the AI provider", asy
   assert.match(response.body.message, /cannot process patient-specific/);
 });
 
+test("routes patient-list requests away from the AI and to the Patients section", async () => {
+  for (const question of ["give me list of pAIENT", "give me a list of patient?"]) {
+    const response = createResponse();
+
+    await askChatbot({
+      body: { question, privacyConfirmed: true },
+      user: { _id: "test-account" },
+    }, response);
+
+    assert.equal(response.statusCode, 400);
+    assert.match(response.body.message, /view them in the Patients section/);
+  }
+});
+
 test("rejects unconfirmed questions before contacting the AI provider", async () => {
   const response = createResponse();
 

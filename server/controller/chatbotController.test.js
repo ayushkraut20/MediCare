@@ -4,6 +4,7 @@ import { askChatbot } from "./chatbotController.js";
 import Admission from "../model/admissionModel.js";
 import Doctor from "../model/doctorModel.js";
 import Patient from "../model/patientModel.js";
+import PharmacyBill from "../model/pharmacyBillModel.js";
 import Ward from "../model/wardModel.js";
 
 const createResponse = () => ({
@@ -134,6 +135,117 @@ test("answers hospital-wide doctor counts from the database", async (t) => {
     { id: "DB1", title: "Live doctor registry" },
   ]);
   assert.equal(doctorCount.mock.callCount(), 1);
+});
+
+test("returns only doctor names for a doctor-list request", async (t) => {
+  const doctors = [{ drName: "Asha", drSurname: "Rao", drMobile: "private-number" }];
+  const doctorRead = t.mock.method(Doctor, "find", (filter, projection) => {
+    assert.deepEqual(filter, {});
+    assert.equal(projection, "drName drSurname");
+    return {
+      sort(sort) {
+        assert.deepEqual(sort, { drName: 1, drSurname: 1 });
+        return this;
+      },
+      limit(limit) {
+        assert.equal(limit, 10);
+        return this;
+      },
+      lean: async () => doctors,
+    };
+  });
+  t.mock.method(Doctor, "countDocuments", async () => 11);
+  const response = createResponse();
+
+  await askChatbot({
+    body: { question: "Show me doctors", privacyConfirmed: true },
+    user: { _id: "test-account" },
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.answer, "Showing 1 of 11 doctors:");
+  assert.deepEqual(response.body.records, [{ label: "Asha Rao" }]);
+  assert.equal(JSON.stringify(response.body).includes("private-number"), false);
+  assert.equal(doctorRead.mock.callCount(), 1);
+});
+
+test("returns ward capacity without disclosing admissions or patient details", async (t) => {
+  const wards = [{
+    _id: "ward-1",
+    name: "ICU-1",
+    wardType: "ICU",
+    floor: "2",
+    beds: [{ _id: "bed-1" }, { _id: "bed-2" }],
+  }];
+  t.mock.method(Ward, "find", (_filter, projection) => {
+    assert.equal(projection, "name wardType floor beds");
+    return {
+      sort(sort) {
+        assert.deepEqual(sort, { name: 1 });
+        return this;
+      },
+      limit(limit) {
+        assert.equal(limit, 10);
+        return this;
+      },
+      lean: async () => wards,
+    };
+  });
+  t.mock.method(Ward, "countDocuments", async () => 1);
+  t.mock.method(Admission, "find", (filter, projection) => {
+    assert.deepEqual(filter, { dischargedAt: null });
+    assert.equal(projection, "wardId bedId");
+    return { lean: async () => [{ wardId: "ward-1", bedId: "bed-1", patientId: "private-id" }] };
+  });
+  const response = createResponse();
+
+  await askChatbot({
+    body: { question: "Show me wards", privacyConfirmed: true },
+    user: { _id: "test-account" },
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.body.records, [{
+    label: "ICU-1",
+    details: "ICU, floor 2; 1 of 2 beds available",
+  }]);
+  assert.equal(JSON.stringify(response.body).includes("private-id"), false);
+});
+
+test("returns an aggregate pharmacy billing summary without patient details", async (t) => {
+  const pharmacySummary = t.mock.method(PharmacyBill, "aggregate", async (pipeline) => {
+    assert.deepEqual(pipeline, [{
+      $group: {
+        _id: null,
+        billCount: { $sum: 1 },
+        totalPaise: { $sum: "$totalPaise" },
+      },
+    }]);
+    return [{ billCount: 3, totalPaise: 12345 }];
+  });
+  const response = createResponse();
+
+  await askChatbot({
+    body: { question: "Show me pharmacy", privacyConfirmed: true },
+    user: { _id: "test-account" },
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(response.body.answer, "The pharmacy has 3 bills totaling INR 123.45.");
+  assert.equal(pharmacySummary.mock.callCount(), 1);
+});
+
+test("does not claim pharmacy stock data that the database does not store", async () => {
+  const response = createResponse();
+
+  await askChatbot({
+    body: { question: "Show medicines in stock", privacyConfirmed: true },
+    user: { _id: "test-account" },
+  }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.match(response.body.answer, /does not track pharmacy stock or inventory/);
+  assert.deepEqual(response.body.sources, []);
 });
 
 test("answers ward availability using beds and active admissions without patient details", async (t) => {

@@ -68,6 +68,30 @@ test("renders patient list returned by the authenticated chat API", async () => 
   expect(screen.getByText("(PAT001)")).toBeInTheDocument();
 });
 
+test("renders doctor and ward records returned by the chat API", async () => {
+  askChatbot.mockResolvedValue({
+    answer: "Showing 1 doctor and 1 ward:",
+    records: [
+      { label: "Asha Rao" },
+      { label: "ICU-1", details: "ICU, floor 2; 1 of 2 beds available" },
+    ],
+    sources: [{ id: "DB1", title: "Hospital directory" }],
+  });
+  render(<ChatbotPage />);
+
+  fireEvent.change(screen.getByLabelText("Your question"), {
+    target: { value: "Show me doctors" },
+  });
+  fireEvent.click(screen.getByRole("checkbox", {
+    name: /I confirm this message contains no patient-identifying/i,
+  }));
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+
+  expect(await screen.findByText("Asha Rao")).toBeInTheDocument();
+  expect(screen.getByText("ICU-1")).toBeInTheDocument();
+  expect(screen.getByText(/1 of 2 beds available/)).toBeInTheDocument();
+});
+
 test("displays patient-data rejection from the API", async () => {
   askChatbot.mockRejectedValue({
     response: { data: { message: "Patient-specific questions are unavailable." } },

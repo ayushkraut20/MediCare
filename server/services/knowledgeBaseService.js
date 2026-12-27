@@ -65,6 +65,7 @@ export const rankKnowledgeChunks = (queryEmbedding, chunks) =>
     .slice(0, MAX_RESULTS);
 
 export const embedText = async (client, input) => {
+  // Embed a user's question so it can be compared with saved document vectors.
   const result = await client.embeddings.create({
     model: EMBEDDING_MODEL,
     input,
@@ -81,6 +82,7 @@ export const retrieveKnowledge = async (client, question) => {
   const chunks = await KnowledgeChunk.find()
     .select("+embedding sourcePath sourceTitle chunkIndex page content")
     .lean();
+  // Rank stored vectors locally with cosine similarity and keep only relevant passages.
   const rankedChunks = rankKnowledgeChunks(queryEmbedding, chunks);
 
   const selected = [];

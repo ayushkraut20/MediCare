@@ -48,12 +48,46 @@ test("classifies hospital-wide patient-count questions for database answers", ()
     "How many patients are there in this hospital?",
     "What is the total number of patients in the hospital?",
     "What is the patient count?",
+    "hospital madhe kiti patient ahe",
+    "हॉस्पिटलमध्ये किती रुग्ण आहेत",
   ];
 
   for (const question of questions) {
     assert.deepEqual(
       validateChatRequest({ question, privacyConfirmed: true }),
       { valid: true, question, intent: "hospital_patient_count" }
+    );
+  }
+});
+
+test("classifies hospital-wide doctor-count questions for database answers", () => {
+  const questions = [
+    "How many doctors are there in this hospital?",
+    "What is the doctor count?",
+    "mazya hospital madhe kiti doctor ahe",
+    "रुग्णालयात किती डॉक्टर आहेत",
+  ];
+
+  for (const question of questions) {
+    assert.deepEqual(
+      validateChatRequest({ question, privacyConfirmed: true }),
+      { valid: true, question, intent: "hospital_doctor_count" }
+    );
+  }
+});
+
+test("classifies ward and vacant-bed questions for live availability answers", () => {
+  const questions = [
+    "Which ward is empty?",
+    "How many available beds are there in this hospital?",
+    "konta ward khali aahe",
+    "कोणत्या वॉर्डमध्ये बेड उपलब्ध आहेत",
+  ];
+
+  for (const question of questions) {
+    assert.deepEqual(
+      validateChatRequest({ question, privacyConfirmed: true }),
+      { valid: true, question, intent: "hospital_ward_availability" }
     );
   }
 });

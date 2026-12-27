@@ -1,3 +1,4 @@
+// Chunks knowledge documents, embeds questions, ranks vectors, and builds cited RAG context.
 import KnowledgeChunk from "../model/knowledgeChunkModel.js";
 
 export const EMBEDDING_MODEL = "text-embedding-3-small";

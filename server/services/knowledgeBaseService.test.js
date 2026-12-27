@@ -1,3 +1,4 @@
+// Covers chunking, cosine-similarity ranking, and source citation formatting.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {

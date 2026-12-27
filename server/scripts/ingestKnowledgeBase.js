@@ -48,6 +48,7 @@ const embedChunks = async (client, chunks) => {
   const embeddings = [];
   for (let offset = 0; offset < chunks.length; offset += EMBEDDING_BATCH_SIZE) {
     const batch = chunks.slice(offset, offset + EMBEDDING_BATCH_SIZE);
+    // Store one OpenAI vector for each approved document chunk for later RAG retrieval.
     const response = await client.embeddings.create({
       model: EMBEDDING_MODEL,
       input: batch.map(({ content }) => content),

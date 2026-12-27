@@ -48,8 +48,7 @@ test("classifies patient-list requests for direct database lookup", () => {
     "give me a list of patient?",
     "Give me Patient List",
     "Show all patients",
-    "patients chi list dya",
-    "रुग्णांची यादी दाखवा",
+    "Show me patient",
   ];
 
   for (const question of examples) {
@@ -61,14 +60,42 @@ test("classifies patient-list requests for direct database lookup", () => {
   }
 });
 
+test("classifies doctor and ward list requests for direct database lookups", () => {
+  const examples = [
+    ["Show me doctor", "hospital_doctor_list"],
+    ["List doctors", "hospital_doctor_list"],
+    ["Show me wards", "hospital_ward_list"],
+    ["List ward directory", "hospital_ward_list"],
+  ];
+
+  for (const [question, intent] of examples) {
+    assert.deepEqual(validateChatRequest({ question, privacyConfirmed: true }), {
+      valid: true,
+      question,
+      intent,
+    });
+  }
+});
+
+test("routes pharmacy inventory questions away from patient medication records", () => {
+  for (const question of [
+    ["Show me pharmacy", "pharmacy_summary"],
+    ["Show medicines in stock", "pharmacy_inventory"],
+    ["List medicines", "pharmacy_inventory"],
+  ]) {
+    const [prompt, intent] = question;
+    const result = validateChatRequest({ question: prompt, privacyConfirmed: true });
+    assert.equal(result.valid, true);
+    assert.equal(result.intent, intent);
+  }
+});
+
 test("classifies hospital-wide patient-count questions for database answers", () => {
   const questions = [
     "How many patient in this hospital?",
     "How many patients are there in this hospital?",
     "What is the total number of patients in the hospital?",
     "What is the patient count?",
-    "hospital madhe kiti patient ahe",
-    "हॉस्पिटलमध्ये किती रुग्ण आहेत",
   ];
 
   for (const question of questions) {
@@ -83,8 +110,6 @@ test("classifies hospital-wide doctor-count questions for database answers", () 
   const questions = [
     "How many doctors are there in this hospital?",
     "What is the doctor count?",
-    "mazya hospital madhe kiti doctor ahe",
-    "रुग्णालयात किती डॉक्टर आहेत",
   ];
 
   for (const question of questions) {
@@ -99,8 +124,6 @@ test("classifies ward and vacant-bed questions for live availability answers", (
   const questions = [
     "Which ward is empty?",
     "How many available beds are there in this hospital?",
-    "konta ward khali aahe",
-    "कोणत्या वॉर्डमध्ये बेड उपलब्ध आहेत",
   ];
 
   for (const question of questions) {

@@ -1,3 +1,4 @@
+// CLI job that chunks approved documents, creates embeddings, and stores them for RAG.
 import { createHash } from "node:crypto";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { createRequire } from "node:module";

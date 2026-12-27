@@ -42,17 +42,21 @@ test("rejects patient-specific and identifying questions before provider calls",
   }
 });
 
-test("directs patient-list requests to the authorized Patients section", () => {
+test("classifies patient-list requests for direct database lookup", () => {
   const examples = [
     "give me list of pAIENT",
     "give me a list of patient?",
     "Give me Patient List",
+    "Show all patients",
+    "patients chi list dya",
+    "रुग्णांची यादी दाखवा",
   ];
 
   for (const question of examples) {
     assert.deepEqual(validateChatRequest({ question, privacyConfirmed: true }), {
-      valid: false,
-      message: "Patient records aren't available in chat. Authorized staff can view them in the Patients section.",
+      valid: true,
+      question,
+      intent: "hospital_patient_list",
     });
   }
 });

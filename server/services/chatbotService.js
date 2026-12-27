@@ -1,4 +1,5 @@
 export const MAX_CHAT_QUESTION_LENGTH = 1200;
+export const MAX_CHAT_PATIENT_RESULTS = 10;
 
 export const isOpenAIConfigured = (env = process.env) => {
   const apiKey = typeof env.OPENAI_API_KEY === "string" ? env.OPENAI_API_KEY.trim() : "";
@@ -82,7 +83,10 @@ const classifyHospitalQuestion = (question) => {
 
 const isPatientListRequest = (question) =>
   /\bpat?ients?\s+(?:list|records?)\b/i.test(question) ||
-  /\b(?:list|show|give|display|provide|fetch|retrieve)\b.{0,40}\bpat?ients?\b/i.test(question);
+  /\b(?:list|show|give|display|provide|fetch|retrieve)\b.{0,40}\bpat?ients?\b/i.test(question) ||
+  /\bpat?ients?\b.{0,40}\b(?:list|records?)\b/i.test(question) ||
+  /\b(?:patients?|rugna)\s+(?:chi\s+)?(?:list|yadi)\b/i.test(question) ||
+  /रुग्ण.{0,20}(?:यादी|लिस्ट)/i.test(question);
 
 export const validateChatRequest = ({ question, privacyConfirmed }) => {
   if (typeof question !== "string" || !question.trim()) {
@@ -105,10 +109,7 @@ export const validateChatRequest = ({ question, privacyConfirmed }) => {
     return { valid: true, question: question.trim(), intent };
   }
   if (isPatientListRequest(question)) {
-    return {
-      valid: false,
-      message: "Patient records aren't available in chat. Authorized staff can view them in the Patients section.",
-    };
+    return { valid: true, question: question.trim(), intent: "hospital_patient_list" };
   }
   if (patientSpecificContext.some((pattern) => pattern.test(question))) {
     return {

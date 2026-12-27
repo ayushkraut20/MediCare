@@ -34,6 +34,24 @@ test("rejects patient-specific questions before contacting the AI provider", asy
   assert.match(response.body.message, /cannot process patient-specific/);
 });
 
+test("does not return patient lists through chat and points authorized staff to Patients", async () => {
+  const response = createResponse();
+
+  await askChatbot({
+    body: {
+      question: "Give me Patient List",
+      privacyConfirmed: true,
+    },
+    user: { _id: "test-account" },
+  }, response);
+
+  assert.equal(response.statusCode, 400);
+  assert.equal(
+    response.body.message,
+    "Patient records aren't available in chat. Authorized staff can view them in the Patients section."
+  );
+});
+
 test("rejects unconfirmed questions before contacting the AI provider", async () => {
   const response = createResponse();
 

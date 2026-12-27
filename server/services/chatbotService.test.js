@@ -27,6 +27,18 @@ test("rejects patient-specific and identifying questions before provider calls",
   }
 });
 
+test("directs patient-list requests to the authorized Patients section", () => {
+  const result = validateChatRequest({
+    question: "Give me Patient List",
+    privacyConfirmed: true,
+  });
+
+  assert.deepEqual(result, {
+    valid: false,
+    message: "Patient records aren't available in chat. Authorized staff can view them in the Patients section.",
+  });
+});
+
 test("classifies hospital-wide patient-count questions for database answers", () => {
   const questions = [
     "How many patient in this hospital?",

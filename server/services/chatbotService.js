@@ -89,6 +89,12 @@ export const validateChatRequest = ({ question, privacyConfirmed }) => {
   if (intent) {
     return { valid: true, question: question.trim(), intent };
   }
+  if (/\b(?:patient|patients)\s+(?:list|records?)\b|\b(?:list|show|give|display|provide)\b.{0,30}\bpatients?\b/i.test(question)) {
+    return {
+      valid: false,
+      message: "Patient records aren't available in chat. Authorized staff can view them in the Patients section.",
+    };
+  }
   if (patientSpecificContext.some((pattern) => pattern.test(question))) {
     return {
       valid: false,

@@ -1,5 +1,9 @@
 import OpenAI from "openai";
-import { isOpenAIConfigured, validateChatRequest } from "../services/chatbotService.js";
+import {
+  isOpenAIConfigured,
+  MAX_CHAT_PATIENT_RESULTS,
+  validateChatRequest,
+} from "../services/chatbotService.js";
 import Admission from "../model/admissionModel.js";
 import Doctor from "../model/doctorModel.js";
 import Patient from "../model/patientModel.js";
@@ -51,6 +55,36 @@ export const askChatbot = async (req, res) => {
       });
       return res.status(503).json({
         message: "The hospital patient count is temporarily unavailable. Please try again.",
+      });
+    }
+  }
+
+  if (validation.intent === "hospital_patient_list") {
+    try {
+      const [patients, total] = await Promise.all([
+        Patient.find({}, "barcode givenName familyName")
+          .sort({ createdAt: -1 })
+          .limit(MAX_CHAT_PATIENT_RESULTS)
+          .lean(),
+        Patient.countDocuments(),
+      ]);
+      const answer = total === 0
+        ? "There are no patient records in the hospital system."
+        : `Showing ${patients.length} of ${total} patient records:`;
+
+      return res.status(200).json({
+        answer,
+        patients,
+        sources: [{ id: "DB1", title: "Live patient registry" }],
+        informationalOnly: true,
+      });
+    } catch (error) {
+      console.error("Hospital patient list request failed", {
+        accountId: String(req.user?._id || ""),
+        errorName: error.name || "Error",
+      });
+      return res.status(503).json({
+        message: "The hospital patient list is temporarily unavailable. Please try again.",
       });
     }
   }

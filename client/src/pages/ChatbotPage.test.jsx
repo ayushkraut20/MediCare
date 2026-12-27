@@ -48,6 +48,26 @@ test("offers a hospital-wide patient-count example", () => {
   expect(questionInput).toHaveValue("How many patients are in this hospital?");
 });
 
+test("renders patient list returned by the authenticated chat API", async () => {
+  askChatbot.mockResolvedValue({
+    answer: "Showing 1 of 1 patient records:",
+    patients: [{ barcode: "PAT001", givenName: "Asha", familyName: "Patil" }],
+    sources: [{ id: "DB1", title: "Live patient registry" }],
+  });
+  render(<ChatbotPage />);
+
+  fireEvent.change(screen.getByLabelText("Your question"), {
+    target: { value: "give me patient list" },
+  });
+  fireEvent.click(screen.getByRole("checkbox", {
+    name: /I confirm this message contains no patient-identifying/i,
+  }));
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+
+  expect(await screen.findByText("Asha Patil")).toBeInTheDocument();
+  expect(screen.getByText("(PAT001)")).toBeInTheDocument();
+});
+
 test("displays patient-data rejection from the API", async () => {
   askChatbot.mockRejectedValue({
     response: { data: { message: "Patient-specific questions are unavailable." } },

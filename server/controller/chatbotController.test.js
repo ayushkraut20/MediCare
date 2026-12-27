@@ -34,7 +34,28 @@ test("rejects patient-specific questions before contacting the AI provider", asy
   assert.match(response.body.message, /cannot process patient-specific/);
 });
 
-test("routes patient-list requests away from the AI and to the Patients section", async () => {
+test("returns a limited patient list directly from the database without calling the AI", async (t) => {
+  const patients = [
+    { barcode: "PAT001", givenName: "Asha", familyName: "Patil" },
+    { barcode: "PAT002", givenName: "Ravi", familyName: "Shah" },
+  ];
+  const patientRead = t.mock.method(Patient, "find", (filter, projection) => {
+    assert.deepEqual(filter, {});
+    assert.equal(projection, "barcode givenName familyName");
+    return {
+      sort(sort) {
+        assert.deepEqual(sort, { createdAt: -1 });
+        return this;
+      },
+      limit(limit) {
+        assert.equal(limit, 10);
+        return this;
+      },
+      lean: async () => patients,
+    };
+  });
+  const patientCount = t.mock.method(Patient, "countDocuments", async () => 25);
+
   for (const question of [
     "give me list of pAIENT",
     "give me a list of patient?",
@@ -47,12 +68,15 @@ test("routes patient-list requests away from the AI and to the Patients section"
       user: { _id: "test-account" },
     }, response);
 
-    assert.equal(response.statusCode, 400);
-    assert.equal(
-      response.body.message,
-      "Patient records aren't available in chat. Authorized staff can view them in the Patients section."
-    );
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body.answer, "Showing 2 of 25 patient records:");
+    assert.deepEqual(response.body.patients, patients);
+    assert.deepEqual(response.body.sources, [
+      { id: "DB1", title: "Live patient registry" },
+    ]);
   }
+  assert.equal(patientRead.mock.callCount(), 3);
+  assert.equal(patientCount.mock.callCount(), 3);
 });
 
 test("rejects unconfirmed questions before contacting the AI provider", async () => {

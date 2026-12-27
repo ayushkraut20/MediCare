@@ -1,3 +1,4 @@
+// Validates chat input and routes supported hospital questions to safe database intents.
 export const MAX_CHAT_QUESTION_LENGTH = 1200;
 export const MAX_CHAT_LIST_RESULTS = 10;
 
